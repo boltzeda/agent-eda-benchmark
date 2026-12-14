@@ -1,0 +1,31 @@
+{
+  "run_schema_version": 1,
+  "run_id": "synthetic-partial-known-v1",
+  "case_id": "synthetic_smoke_v1",
+  "model": "synthetic-fixture-model",
+  "reasoning_effort": "fixture",
+  "started_at": "2026-01-01T00:00:00Z",
+  "finished_at": "2026-01-01T00:00:10Z",
+  "duration_seconds": 10.0,
+  "token_usage": {"input": 100, "output": 50, "total": 150},
+  "cost": {"amount": 0.001, "currency": "USD", "pricing_version": "synthetic"},
+  "source": "synthetic_fixture",
+  "revision": "fixture-v1",
+  "artifacts": {
+    "netlist": "artifacts/netlist.xml",
+    "bom": "artifacts/bom.csv",
+    "erc": "reports/erc.json",
+    "simulation": "reports/simulation.json",
+    "datasheet_claims": "artifacts/datasheet_claims.json",
+    "selection": "artifacts/selection.json",
+    "library": "artifacts/library.json",
+    "review": "artifacts/review.json",
+    "eco": "artifacts/eco.json",
+    "drc": "reports/drc.json",
+    "routing": "reports/routing.json",
+    "deliverables": "artifacts/deliverables.json",
+    "deliverable_validation": "reports/deliverable_validation.json",
+    "debug": "artifacts/debug.json",
+    "reasoning": "artifacts/reasoning.json"
+  }
+}

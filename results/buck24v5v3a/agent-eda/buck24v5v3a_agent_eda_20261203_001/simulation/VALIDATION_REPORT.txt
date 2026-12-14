@@ -1,0 +1,151 @@
+24 V to 5 V / 3 A buck: completed nominal simulation validation
+
+STATUS
+Requested analyses completed using a project-local experimental ngspice47 build.
+Original TI model bytes and native KiCad schematics are unchanged (hashes in integrity_verification.json).
+Startup, nominal voltage, 3A regulation and ripple meet the stated comparison criteria below.
+Load-step excursions exceed the TI EVM typical50mV comparison benchmark. No user transient
+limit was supplied, so this is NOT an assertion that an agreed user requirement failed.
+This is conditional model-based evidence, not hardware/thermal/EMI/manufacturing certification.
+The experimental solver has targeted regressions, not native PSpice cross-validation or a full
+upstream ngspice qualification suite.
+
+1. EXACT ROOT CAUSE OF THE ORIGINAL ~0.394ms ERROR
+The vendor global diode D_D declares IS=1e-15, N=0.0001, TT=1e-11, RS=0.05.
+With TEMP25C and default TNOM27C, ngspice's saturation-current temperature factor
+has an exponent about -3079.3397. Effective saturation current underflows to exactly0.
+Critical forward voltage then becomes infinite, so voltage limiting no longer protects the
+forward exponential. At the first PWM event, internal D_U_DIG_LOGIC_D2 evaluates
+zero times an overflowing exponential, creating NaN current/conductance. Solver iterations
+cannot converge, timestep is repeatedly reduced, and 'Timestep too small' is the final symptom.
+The SR-latch diode named by the original log is downstream/misleading attribution.
+Logging-only full-model proof identifies D2 first at0.00039400777494955134s.
+A three-element source/diode/capacitor reproducer fails on stock44.2 and47. Correcting
+only D2 in a diagnostic moves the same failure to D3 near402us. That proves shared-model
+causality rather than assuming the named latch diode was responsible.
+
+2. RESOLUTION WITHOUT PATCHING THE VENDOR MODEL
+Experimental ngspice diode arithmetic retains log(Is(T)), computes critical voltage in log
+space, and evaluates exp(log(Is(T))+V/(N*Vt)) when ordinary Is(T) underflows. This preserves
+the declared diode equation/parameters instead of changing N, TNOM, TT or controller behavior.
+The actual-vendor stdopamp regression also confirmed a separate PSpice VT-scope collision:
+ngspice's injected local VT changed the declared clamp value from0.9685987283V to0.9626998418V.
+The compatibility patch avoids injecting duplicate VT when the subcircuit explicitly declares it.
+No fake '.param temper=25' workaround is needed in the final decks.
+Vendor capacitor IC=0 declarations are applied as equivalent explicit node initial constraints.
+This avoids both ignoring those IC values during DC initialization and blanket-UIC zeroing of
+unspecified internal gate capacitors, which can cause a false hiccup/off-state.
+Remaining stiff transitions need practical numerical tolerances and sufficient runtime, not
+model-parameter edits. Final startup: RELTOL.003, ABSTOL100nA, maxstep20ns,14ms.
+Final steady/load tests: RELTOL.001, ABSTOL100nA; maxstep5ns/20ns respectively.
+All final runs have finite waveforms at the requested endpoints and no final simulator errors.
+Temporary rejected Newton steps in diagnostic log lines are not final analysis failures.
+
+Regression evidence:
+  test_diode_underflow.py: stock fails; patched finite2us result,8.03218409mV diode node.
+  test_vendor_vt.py: stock clamp mismatches declaration; patched0.968598728V matches it.
+  diode_differential_results.json: four unaffected diode regimes agree with stock to printed precision.
+  ABSTOL1nA vs100nA comparison: output mean difference 27.548uV;
+  ripple difference 82.840uV in the matched400–500us window.
+These focused checks support this numerical repair; they are not a full simulator certification.
+
+3. CIRCUIT AND CONDITIONS
+U1 TPS5430DDA, original2014 Final1.00 unencrypted TI TPS5430_TRANS model.
+Model header simulator: PSpice16.2.0.p001. Original TI profiles specify20ns maximum step
+and ITL1=1500, ITL2=400, ITL4=400. Final decks retain those iteration limits.
+Terminal order BOOT ENA GND NC NC1 PAD PH VIN VSENSE maps to physical1,5,6,2,3,9,8,7,4.
+L22uH +50mOhm DCR; output220uF +40mOhm ESR; input2x4.7uF; bootstrap10nF;
+feedback10k upper/3.24k lower; common GND. No schematic components or connections changed.
+Nominal divider setpoint4.9895185185V. All simulations25C and24V input.
+D1 uses Diodes Inc B340A model coefficients transcribed from the official indexed model.
+The original file download returnedHTTP403, so those model bytes are not a verified vendor download.
+Startup MODE0: input ramps0–24V over100us,1.666666667ohm load until10ms, then exact3A
+constant-current boundary. Full waveform ends at14ms. This does not impose3A at zero output voltage.
+Steady/ripple MODE1: vendor-supported steady-state mode; output capacitor precharged near nominal;
+constant3A load;2ms run. MODE1 is NOT used to claim startup. Analysis window1.5–2ms.
+Load response MODE1:0.75A to2.25A at1ms, return0.75A at1.5ms; each edge1us;2ms run.
+
+4. MEASURED RESULTS AND STATUS
+Startup: PASS completion and indicative timing comparison.
+  Full MODE0 duration: 14.000000ms; 5079791 finite samples.
+  10% crossing: 0.772096ms;90% crossing: 7.140413ms.
+  10–90% rise: 6.368317ms.
+  Peak output: 5.041770V; peak above final DC mean: 54.639mV.
+  Overshoot acceptance limit: UNKNOWN/NEEDS REQUIREMENT; the peak is measured, not independently passed.
+  Indicative timing benchmark4.32–8ms derives from80% of datasheet internal slow-start5.4–10ms;
+  it is not a guaranteed board-level rise-time specification.
+
+5V output: PASS nominal simulation within reference/divider tolerance envelope.
+  Startup run13–14ms mean: 4.987131368V.
+  Independent steady run1.5–2ms mean: 4.987136722V.
+  Comparison envelope4.814261826–5.165220726V comes from datasheet reference range and1% divider.
+  No user precision tolerance was supplied. This is not a tolerance-corner sweep or exact5.000V claim.
+
+3A full-load operation: PASS nominal regulated constant-current load.
+  Measured load current: 3.000000000A; mean inductor current: 3.000331498A.
+  Inductor extrema: 2.805022A to3.195834A.
+  Startup run13–14ms also sustains 3.000000000A.
+  The load-source setting alone is not pass evidence: regulation and inductor/load balance were checked.
+
+Output ripple: PASS30mVpp TI application-design benchmark, not a user/guaranteed limit.
+  Fine5ns run ripple: 15.739470mVpp.
+  Independent MODE0 last1ms ripple: 15.730369mVpp.
+  Switching frequency: 500.000000kHz.
+  Last100us DC mean: 4.987137375V; preceding comparison window: 4.987178372V.
+
+Load response: FAIL50mV TI EVM typical-excursion benchmark; user limit UNKNOWN.
+ 0.75A ->2.25A droop: 82.117954mV.
+ 2.25A ->0.75A overshoot: 75.831526mV.
+ Recovery into+/-10mV around the corresponding pre-edge DC mean, including ripple:
+  load increase 208.468us; release 252.009us.
+ That10mV band is an explicitly defined measurement convention, not an assumed vendor/user settling criterion.
+ Responses settle without sustained growth over the simulated windows. Maximum specified40mOhm
+ output-capacitor ESR is modeled; TI's typical bench waveform need not represent that worst ESR.
+ No capacitor, compensation or schematic change was made to force the benchmark to pass.
+
+5. LOGS, DATA AND WAVEFORMS
+ startup_streamed/: original final deck,run.log,execution.json,waveform.raw (complete14ms)
+ steady_extended/: final steady deck,run.log,execution.json,waveform.raw,waveform.dat
+ load_transient/: final load-step deck,run.log,execution.json,waveform.raw,waveform.dat
+ plots/startup.png; plots/steady_ripple.png; plots/steady_settling.png; plots/load_transient.png
+ measured_results.json; validation_checks.csv; analyze_validation.py
+ All means are time-weighted over actual adaptive timestep samples, not simple sample averages.
+ PNG traces select actual samples while preserving extrema at plotting resolution.
+ Original failed attempts, rejected false fixes and timeouts remain in the workspace; they are not passes.
+
+6. PSPICE AVAILABILITY AND REMAINING LIMITATIONS
+PSpice/PSpice-for-TI and Wine were not found on this Linux host. TI's public tool page offers
+PSpice-for-TI, but its official access flow requires a myTI request/access key. No credentials,
+license/export-control approval or Windows execution environment was supplied. Native PSpice
+was NOT executed. The provided PSpice ZIP remains untouched for an independent future cross-check.
+This resolution uses a private numerical/compatibility ngspice repair, not proof of complete
+Cadence semantic equivalence. Solver source tarball,patch,binary,code-model resources and
+focused regressions are provided. The patch is experimental, not an upstream released fix.
+No full upstream ngspice suite, physical prototype, PCB parasitic, thermal, EMI, protection/fault,
+inductor saturation, input DC-bias capacitance or component-tolerance corner validation is claimed.
+The model's floating ENA reaches a nonphysical high voltage; only its enabled logic state is
+covered here, not physical ENA pin voltage/inrush behavior. Common GND/pad wiring is explicit.
+No acceptance claim is made across the assumed19.2–28.8V input envelope or temperature range.
+Actual permitted load excursion and settling band/time still need a user requirement before release.
+
+7. REPRODUCTION
+From this directory, use the bundled solver/ngspice47 wrapper (Linux x86_64), not the stock
+ngspice executable, for repaired-model runs. Wrapper supplies bundled XSPICE code-model resources.
+  python3 test_diode_underflow.py "$PWD/solver/ngspice47"
+  python3 test_vendor_vt.py "$PWD/solver/ngspice47"
+  python3 run_startup_streamed.py
+  python3 run_validation.py steady_extended
+  python3 run_validation.py load_transient
+  <Python with NumPy2+ and Pillow> analyze_validation.py
+These rerun commands overwrite their case outputs; preserve evidence first if retaining a comparison.
+The startup stream run used about812s; it is bounded at1800s, not declared passed from exit code0.
+Final analysis checks endpoint, finite/monotonic raw data, log errors, current and output behavior.
+Stock simulator deliberately fails the underflow regression; that failure is part of the causal proof.
+To rebuild: unpack solver/ngspice-47-original.tar.gz, apply ngspice47_numerical_and_compatibility.patch,
+configure --with-x=no --disable-debug --without-readline with a private install prefix, then make/make install.
+Source license is included. Current analysis environment is the project's pcb_workflow Python venv.
+
+Sources: original TI TPS5430_TRANS header and SLVMAC8 simulation profiles; TPS5430 datasheet
+SLVS632L application and electrical-characteristics sections; SLVU157A EVM guide; official
+ngspice47 source functions DIOtempUpdate/DIOload and PSpice translator; ngspice44 manual.
+Refer to ../deep_minimize/README.md and direct runtime logs for the minimized causal proof.

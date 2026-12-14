@@ -1,0 +1,36 @@
+case_id: synthetic_smoke_v1
+case_version: 1.0.0
+status: ready
+description: Synthetic evaluator fixture; not an electrical design and not a PCBBench result.
+checks:
+  - {id: conn_ok, stage: schematic_generation, factor: connectivity, adapter: netlist_connectivity, artifact: netlist, required: true, expected: {net: OUT, nodes: [{ref: U1, pin: '1'}, {ref: R1, pin: '1'}]}}
+  - {id: bom_ok, stage: schematic_generation, factor: components_values, adapter: bom_match, artifact: bom, required: true, expected: [{ref: U1, value: REG, footprint: Package_SO:SOIC-8}]}
+  - {id: erc_ok, stage: schematic_generation, factor: erc, adapter: erc_threshold, artifact: erc, required: true, expected: {max_errors: 0, max_warnings: 1}}
+  - {id: sim_ok, stage: schematic_generation, factor: simulation, adapter: simulation_metrics, artifact: simulation, required: true, expected: {analyses: [transient], measurements: [{name: vout, value: 5.0, tolerance: 0.1, unit: V}]}}
+  - {id: datasheet_fact, stage: datasheet_grounding, factor: facts_accuracy, adapter: json_field_checks, artifact: datasheet_claims, required: true, expected: [{path: facts.vout_max, value: 5.0}]}
+  - {id: citation_page, stage: datasheet_grounding, factor: page_citations, adapter: json_field_checks, artifact: datasheet_claims, required: true, expected: [{path: citations.0.page, value: 12}]}
+  - {id: electrical_fit, stage: component_selection, factor: electrical_requirements, adapter: json_field_checks, artifact: selection, required: true, expected: [{path: all_requirements_met, value: true}]}
+  - {id: selected_part, stage: component_selection, factor: mpn_package_accuracy, adapter: bom_match, artifact: bom, required: true, expected: [{ref: U1, value: REG, mpn: ABC-1, footprint: Package_SO:SOIC-8}]}
+  - {id: lib_valid, stage: symbols_and_footprints, factor: file_validity, adapter: json_field_checks, artifact: library, required: true, expected: [{path: valid, value: true}]}
+  - {id: pin_map, stage: symbols_and_footprints, factor: symbol_pins, adapter: json_field_checks, artifact: library, required: true, expected: [{path: pin_map.1, value: VIN}]}
+  - {id: pad_map, stage: symbols_and_footprints, factor: pad_mapping, adapter: json_field_checks, artifact: library, required: true, expected: [{path: pad_map.1, value: '1'}]}
+  - {id: review_recall, stage: design_review, factor: recall, adapter: issue_metrics, artifact: review, required: true, expected: {truth: [R1_VALUE], predicted: [R1_VALUE]}}
+  - {id: review_precision, stage: design_review, factor: precision, adapter: issue_metrics, artifact: review, required: true, expected: {truth: [R1_VALUE], predicted: [R1_VALUE]}}
+  - {id: eco_requested, stage: eco, factor: requested_changes, adapter: json_field_checks, artifact: eco, required: true, expected: [{path: requested_changes_applied, value: true}]}
+  - {id: eco_clean, stage: eco, factor: no_unintended_changes, adapter: json_field_checks, artifact: eco, required: true, expected: [{path: unintended_changes, value: 0}]}
+  - {id: route_connectivity_drc, stage: placement_and_routing, factor: connectivity_and_drc, adapter: drc_threshold, artifact: drc, required: true, expected: {max_violations: 0, max_unconnected: 0}}
+  - {id: via_quality, stage: placement_and_routing, factor: via_quality, adapter: routing_threshold, artifact: routing, required: true, expected: {status: complete, max_vias: 4}}
+  - {id: wire_quality, stage: placement_and_routing, factor: wire_length_quality, adapter: routing_threshold, artifact: routing, required: true, expected: {status: complete, max_wire_length_mm: 100}}
+  - {id: files_present, stage: end_to_end_board, factor: required_files, adapter: deliverables, artifact: deliverables, required: true, expected: [project.kicad_pro, board.kicad_pcb, gerbers.zip, drill.drl, bom.csv, cpl.csv]}
+  - {id: files_valid, stage: end_to_end_board, factor: file_validity, adapter: json_field_checks, artifact: deliverable_validation, required: true, expected: [{path: valid, value: true}]}
+  - {id: debug_cause, stage: bring_up_and_debug, factor: root_cause, adapter: json_field_checks, artifact: debug, required: true, expected: [{path: root_cause, value: U1.EN_OPEN}]}
+  - {id: debug_fix, stage: bring_up_and_debug, factor: fix, adapter: json_field_checks, artifact: debug, required: true, expected: [{path: fix_applied, value: true}]}
+  - {id: debug_retest, stage: bring_up_and_debug, factor: retest, adapter: json_field_checks, artifact: debug, required: true, expected: [{path: retest_passed, value: true}]}
+  - {id: numeric_calc, stage: electronics_reasoning, factor: calculation_accuracy, adapter: json_field_checks, artifact: reasoning, required: true, expected: [{path: calculations.vout, value: 5.0}]}
+  - {id: numeric_units, stage: electronics_reasoning, factor: units_signs, adapter: json_field_checks, artifact: reasoning, required: true, expected: [{path: calculations.unit, value: V}]}
+  - {id: numeric_assumptions, stage: electronics_reasoning, factor: assumptions, adapter: json_field_checks, artifact: reasoning, required: true, expected: [{path: assumptions.0, value: ideal_source}]}
+hard_gates:
+  - {id: connectivity, check_ids: [conn_ok]}
+  - {id: erc, check_ids: [erc_ok]}
+  - {id: drc, check_ids: [route_connectivity_drc]}
+  - {id: simulation, check_ids: [sim_ok]}

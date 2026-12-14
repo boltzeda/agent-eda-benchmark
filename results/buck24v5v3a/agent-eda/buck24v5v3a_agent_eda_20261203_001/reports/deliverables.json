@@ -1,0 +1,12 @@
+{
+  "files": [
+    "artifacts/schematic/schematic.kicad_pro",
+    "artifacts/schematic/schematic.kicad_sch",
+    "artifacts/schematic/converter.kicad_sch",
+    "artifacts/netlist/actual.xml",
+    "artifacts/bom.csv",
+    "artifacts/library/library_mapping.json",
+    "artifacts/library/library_audit.log"
+  ],
+  "validation": "all required paths checked inside run directory"
+}

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "analyses": [
+    {
+      "name": "startup",
+      "status": "complete",
+      "source_section": "startup"
+    },
+    {
+      "name": "steady_state",
+      "status": "complete",
+      "source_section": "steady_state"
+    },
+    {
+      "name": "load_transient",
+      "status": "complete",
+      "source_section": "load_transient"
+    }
+  ],
+  "measurements": [
+    {
+      "name": "startup_rise_10_90_s",
+      "value": 0.006368316902694021,
+      "unit": "s"
+    },
+    {
+      "name": "startup_overshoot_above_final_mean_v",
+      "value": 0.05463885679965674,
+      "unit": "V"
+    },
+    {
+      "name": "startup_mean_output_v",
+      "value": 4.987131367639258,
+      "unit": "V"
+    },
+    {
+      "name": "startup_mean_inductor_current_a",
+      "value": 3.0003766181565776,
+      "unit": "A"
+    },
+    {
+      "name": "startup_load_current_a",
+      "value": 3.0,
+      "unit": "A"
+    },
+    {
+      "name": "steady_mean_output_v",
+      "value": 4.987136721584328,
+      "unit": "V"
+    },
+    {
+      "name": "steady_load_current_a",
+      "value": 3.0,
+      "unit": "A"
+    },
+    {
+      "name": "steady_inductor_current_a",
+      "value": 3.0003314975300928,
+      "unit": "A"
+    },
+    {
+      "name": "steady_output_ripple_vpp",
+      "value": 0.015739470000000644,
+      "unit": "Vpp"
+    },
+    {
+      "name": "steady_switching_frequency_hz",
+      "value": 499999.99999998783,
+      "unit": "Hz"
+    },
+    {
+      "name": "load_increase_droop_v",
+      "value": 0.08211795434417102,
+      "unit": "V"
+    },
+    {
+      "name": "load_release_overshoot_v",
+      "value": 0.07583152613923527,
+      "unit": "V"
+    },
+    {
+      "name": "load_increase_recovery_s",
+      "value": 0.00020846768000000004,
+      "unit": "s"
+    },
+    {
+      "name": "load_release_recovery_s",
+      "value": 0.00025200896000000003,
+      "unit": "s"
+    }
+  ],
+  "provenance": {
+    "source_artifact": "simulation/measured_results_source.json",
+    "source_sha256": "e6c1ba457f4660b0aa3b2e4a4745fb89d4751c23f2db718197a86124c4ecc336",
+    "simulator": "ngspice-47 experimental patched build",
+    "simulator_sha256": "6d2136d91c040c047679209f84882555ba9249a58684624d59b695f6442ea2ff",
+    "model_sha256": "734997e39194a54d9404b6577a54bb296d022b496b04aa642461664b5fb09a96",
+    "normalization": "Metric names/units normalized from original measured_results.json. See source report and validation report for exact setup/limitations.",
+    "indicative_comparisons": {
+      "load_droop_overshoot_50mV": "informational only; excluded from score and hard gates."
+    }
+  }
+}

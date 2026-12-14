@@ -1,0 +1,1 @@
+<export><nets><net name="OUT"><node ref="U1" pin="1"/><node ref="R1" pin="1"/></net></nets></export>

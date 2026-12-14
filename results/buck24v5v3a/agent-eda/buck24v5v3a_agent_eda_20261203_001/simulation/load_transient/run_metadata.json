@@ -1,0 +1,14 @@
+{
+  "case": "load_transient",
+  "simulator": "/home/boltzmann17/.agent_eda/cache/scratch/ngspice47-investigation/ngspice-47/src/ngspice",
+  "simulator_sha256": "6d2136d91c040c047679209f84882555ba9249a58684624d59b695f6442ea2ff",
+  "model_sha256": "734997e39194a54d9404b6577a54bb296d022b496b04aa642461664b5fb09a96",
+  "temperature_c": 25,
+  "schematic_modified": false,
+  "model_modified": false,
+  "solver_status": "experimental log-domain diode/explicit-local-VT fixes",
+  "initialization": "Vendor-declared capacitor IC=0 promoted to equivalent explicit node constraints for DC initialization; preserves unspecified internal gate bias. MODE1 external output capacitor is precharged. No blanket UIC zeroing of unspecified gate capacitors.",
+  "load": "VLOAD VOUT LOAD 0\nILOAD LOAD 0 PWL(0 0.75 1m 0.75 1.001m 2.25 1.5m 2.25 1.501m 0.75)",
+  "catch_diode": "Official B340A coefficients transcribed; original download blocked HTTP403",
+  "acceptance": "5V tolerance from datasheet/reference and 1% divider; 3A imposed load must regulate; ripple 30mVpp design-example benchmark only; load-step 50mV and150us EVM typical benchmarks only, not guaranteed/user limits"
+}

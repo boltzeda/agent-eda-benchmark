@@ -1,0 +1,24 @@
+{
+  "reference_source": "TI TPS5430/TPS5431 datasheet SLVS632L, Rev. L, pages 5 and 19; formula (12) on page 16.",
+  "not_derived_from_candidate_artifacts": true,
+  "formula_nominal": "VOUT = VFB * (1 + R1/R2)",
+  "nominal_inputs": {
+    "VFB_V": 1.221,
+    "R1_ohm": 10000,
+    "R2_ohm": 3240
+  },
+  "nominal_vout_v": 4.989518518518518,
+  "minimum_inputs": {
+    "VFB_V": 1.196,
+    "R1_ohm": 9900,
+    "R2_ohm": 3272.4
+  },
+  "minimum_vout_v": 4.814261826182618,
+  "maximum_inputs": {
+    "VFB_V": 1.245,
+    "R1_ohm": 10100,
+    "R2_ohm": 3207.6
+  },
+  "maximum_vout_v": 5.165220725776281,
+  "assumptions": "TI reference divider R1=10k and R2=3.24k; feedback reference min/max across -40..125 C; both resistors independently +/-1%. Static arithmetic bounds only, not a circuit tolerance sweep."
+}

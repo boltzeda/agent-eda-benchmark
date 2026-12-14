@@ -1,0 +1,59 @@
+(kicad_sch
+	(version 20250114)
+	(generator "circuit_synth")
+	(generator_version "0.8.36")
+	(uuid "830c038f-c38c-4c96-9e84-932fbf3a4850")
+	(paper "A4")
+	(title_block
+		(title "schematic")
+	)
+	(lib_symbols)
+	(sheet
+		(at 12.7 13.97)
+		(size 25.4 27.94)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "4e6930ad-7080-451b-b47a-33ee3e19a082")
+		(property "Sheetname" "converter"
+			(at 12.7 13.2584 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "converter.kicad_sch"
+			(at 12.7 42.4946 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "schematic"
+				(path "/830c038f-c38c-4c96-9e84-932fbf3a4850"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

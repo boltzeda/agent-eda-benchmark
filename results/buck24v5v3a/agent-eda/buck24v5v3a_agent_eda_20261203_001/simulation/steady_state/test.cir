@@ -1,0 +1,37 @@
+TPS5430 original model validation - steady_fine
+.include "/home/boltzmann17/Pcb_eda/generated/buck_24v_5v_3a/verification/TPS5430_TRANS.LIB"
+.include "/home/boltzmann17/Pcb_eda/generated/buck_24v_5v_3a/verification/compatibility/deep_investigation/vendor_models/B340A_transcribed.lib"
+V1 VIN 0 24
+C1 VIN 0 4.7u
+C4 VIN 0 4.7u
+C2 BOOT PH 10n
+XU1 BOOT ENA 0 NC2 NC3 0 PH VIN FB TPS5430_TRANS PARAMS: MODE=1
+L1 PH LX 22u IC=3
+RL1 LX VOUT 50m
+D1 0 PH DI_B340A
+RC3 VOUT CX 40m
+C3 CX 0 220u IC=4.9895185185
+R1 VOUT FB 10k
+R2 FB 0 3.24k
+VLOAD VOUT LOAD 0
+ILOAD LOAD 0 3
+.temp 25
+.ic v(xu1.u_hiccup_n14356275)=0
+.ic v(xu1.u_hiccup_n14356915)=0
+.ic v(xu1.u_hiccup_h_check)=0
+.ic v(xu1.u_hiccup_n14356233)=0
+.ic v(xu1.u_hiccup_n14356263)=0
+.ic v(xu1.u_soft_start_ref_slow1_221_8ms)=0
+.ic v(cx)=4.9895185185
+.options reltol=0.001 abstol=100n method=gear itl1=1500 itl2=400 itl4=400
+.save v(VIN) v(VOUT) v(PH) i(L1) v(FB) v(ENA) i(VLOAD) v(xu1.ref_int) v(xu1.pwm_pfet_int)
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+tran 5n 500u 0 5n
+write waveform.raw v(VIN) v(VOUT) v(PH) i(L1) v(FB) v(ENA) i(VLOAD) v(xu1.ref_int) v(xu1.pwm_pfet_int)
+wrdata waveform.dat v(VIN) v(VOUT) v(PH) i(L1) v(FB) v(ENA) i(VLOAD) v(xu1.ref_int) v(xu1.pwm_pfet_int)
+quit
+.endc
+.end

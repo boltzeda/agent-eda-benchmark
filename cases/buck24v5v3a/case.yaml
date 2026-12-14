@@ -1,0 +1,116 @@
+case_id: buck24v5v3a
+case_version: 0.2.0
+status: ready
+description: >-
+  Schematic-only nominal 24 V to 5 V, 3 A asynchronous buck converter evaluation.
+circuit_type: asynchronous non-isolated buck converter (TPS5430DDA)
+requirements:
+  input_voltage_v: 24
+  output_voltage_v: 5
+  output_current_a: 3
+  scope: schematic, BOM, netlist, ERC, library pin/pad checks, nominal simulation
+  input_min_v: 24
+  input_max_v: 24
+  output_voltage_tolerance: >-
+    Static reference/divider envelope only: VFB limits 1.196..1.245 V over
+    -40..125 C and 1% R1/R2. This is not a user-declared output tolerance or
+    a tolerance-corner simulation.
+  output_current_a: 3
+source: user_requirements_plus_independent_ti_reference
+references:
+  - id: ti_tps5430_datasheet
+    title: TPS5430/TPS5431 datasheet, SLVS632L
+    url: https://www.ti.com/lit/ds/symlink/tps5430.pdf
+    pages: [3, 5, 8, 16, 19, 36]
+    supports:
+      - TPS5430 recommended input operating range 5.5..36 V; TPS5430 is a 3 A step-down regulator.
+      - Feedback reference 1.196..1.245 V across -40..125 C; nominal 1.221 V.
+      - TI 10..35 V input, 5 V output, 3 A, 30 mV ripple, 500 kHz example circuit and its component values.
+      - Datasheet DDA0008J package and pinout.
+  - id: ti_tps5430_evm_guide
+    title: TPS5430EVM-173 User's Guide, SLVU157A
+    url: https://www.ti.com/lit/ug/slvu157a/slvu157a.pdf
+    supports:
+      - EVM is corroborating implementation context; transient waveform scale is not treated as an acceptance limit.
+  - id: output_divider_calculation
+    title: Independent calculation from TI reference voltage and Fig. 7-9 divider
+    formula: "Vout = VFB * (1 + R1/R2); nominal = 1.221 * (1 + 10000/3240)"
+    expected_nominal_v: 4.989518518518518
+    tolerance_bounds_v: [4.814261826182618, 5.165220725776281]
+  - id: ti_application_design_target
+    title: TI datasheet section 7.2.2 design example
+    output_ripple_target_vpp: 0.03
+    note: Application design target, not a user requirement or a guaranteed output limit.
+checks:
+  - {id: reasoning_vout_calculation, stage: electronics_reasoning, factor: calculation_accuracy, artifact: calculations, adapter: json_field_checks, expected: [{path: vout_nominal, value: 4.989518518518518, tolerance: 0.000001}]}
+  - {id: reasoning_power_units, stage: electronics_reasoning, factor: units_signs, artifact: calculations, adapter: json_field_checks, expected: [{path: pout_nominal_w, value: 15, tolerance: 0.001}]}
+  - {id: reasoning_assumptions_scope, stage: electronics_reasoning, factor: assumptions, status: N/A, reason: No fixed input envelope, ambient range, or transient limit was specified by the user; these assumptions cannot be scored as requirements.}
+  - {id: datasheet_core_facts, stage: datasheet_grounding, factor: facts_accuracy, artifact: candidate_claims, adapter: json_field_checks, expected: [{path: regulator_mpn, value: TPS5430DDA}, {path: topology, value: asynchronous_buck}, {path: cited_design_example, value: "SLVS632L section 7.2.2, Figure 7-9"}]}
+  - {id: datasheet_page_citations, stage: datasheet_grounding, factor: page_citations, artifact: candidate_claims, adapter: json_field_checks, expected: [{path: explicit_page_number_cited, value: true}]}
+  - {id: component_electrical_fit, stage: component_selection, factor: electrical_requirements, artifact: selection, adapter: json_field_checks, expected: [{path: supports_24v_input, value: true}, {path: supports_5v_3a_reference_design, value: true}]}
+  - {id: component_mpn_package, stage: component_selection, factor: mpn_package_accuracy, artifact: selection, adapter: json_field_checks, expected: [{path: regulator.mpn, value: TPS5430DDA}, {path: regulator.package, value: DDA0008J}]}
+  - {id: symbol_footprint_files, stage: symbols_and_footprints, factor: file_validity, artifact: deliverables, adapter: deliverables, expected: [artifacts/schematic/schematic.kicad_pro, artifacts/schematic/schematic.kicad_sch, artifacts/schematic/converter.kicad_sch, artifacts/library/library_mapping.json]}
+  - {id: u1_symbol_pin_numbers, stage: symbols_and_footprints, factor: symbol_pins, artifact: library_mapping, adapter: json_field_checks, expected: [{path: components.0.pins, value: [["1", BOOT], ["2", NC], ["3", NC], ["4", VSENSE], ["5", EN], ["6", GND], ["7", VIN], ["8", PH], ["9", GNDPAD]]}]}
+  - {id: u1_symbol_pad_number_mapping, stage: symbols_and_footprints, factor: pad_mapping, artifact: library_mapping, adapter: json_field_checks, expected: [{path: components.0.pin_map_verified, value: true}, {path: components.0.pads, value: ["1", "2", "3", "4", "5", "6", "7", "8", "9"]}]}
+  - {id: schematic_net_input, stage: schematic_generation, factor: connectivity, artifact: netlist, adapter: netlist_connectivity, expected: {net: "+24V", exact: false, nodes: [{ref: C1, pin: "1"}, {ref: C4, pin: "1"}, {ref: U1, pin: "7"}]}}
+  - {id: schematic_net_output, stage: schematic_generation, factor: connectivity, artifact: netlist, adapter: netlist_connectivity, expected: {net: "+5V", exact: false, nodes: [{ref: C3, pin: "1"}, {ref: L1, pin: "2"}, {ref: R1, pin: "1"}]}}
+  - {id: schematic_net_ground, stage: schematic_generation, factor: connectivity, artifact: netlist, adapter: netlist_connectivity, expected: {net: GND, exact: false, nodes: [{ref: C1, pin: "2"}, {ref: C3, pin: "2"}, {ref: D1, pin: "2"}, {ref: U1, pin: "6"}, {ref: U1, pin: "9"}, {ref: R2, pin: "2"}]}}
+  - {id: schematic_net_switch, stage: schematic_generation, factor: connectivity, artifact: netlist, adapter: netlist_connectivity, expected: {net: "Net-(D1-K)", exact: false, nodes: [{ref: C2, pin: "2"}, {ref: D1, pin: "1"}, {ref: L1, pin: "1"}, {ref: U1, pin: "8"}]}}
+  - {id: schematic_net_feedback, stage: schematic_generation, factor: connectivity, artifact: netlist, adapter: netlist_connectivity, expected: {net: "Net-(U1-VSENSE)", exact: false, nodes: [{ref: R1, pin: "2"}, {ref: R2, pin: "1"}, {ref: U1, pin: "4"}]}}
+  - {id: schematic_reference_values, stage: schematic_generation, factor: components_values, artifact: bom, adapter: bom_match, expected: [{ref: U1, value: TPS5430DDA}, {ref: C1, value: 4.7uF}, {ref: C4, value: 4.7uF}, {ref: C2, value: 10nF}, {ref: L1, value: 22uH}, {ref: C3, value: 220uF}, {ref: R1, value: 10k}, {ref: R2, value: 3.24k}]}
+  - {id: schematic_erc, stage: schematic_generation, factor: erc, artifact: erc, adapter: erc_threshold, expected: {max_errors: 0, max_warnings: 0}}
+  - id: schematic_simulation
+    stage: schematic_generation
+    factor: simulation
+    artifact: simulation
+    adapter: simulation_metrics
+    expected:
+      analyses: [startup, steady_state, load_transient]
+      measurements:
+        - {name: steady_mean_output_v, min: 4.814261826182618, max: 5.165220725776281, unit: V}
+        - {name: steady_inductor_current_a, value: 3, tolerance: 0.1, unit: A}
+        - {name: steady_load_current_a, value: 3, tolerance: 0.001, unit: A, informational: true}
+        - {name: steady_output_ripple_vpp, max: 0.03, unit: Vpp}
+        - {name: startup_rise_10_90_s, unit: s, informational: true}
+        - {name: startup_overshoot_above_final_mean_v, unit: V, informational: true}
+        - {name: load_increase_droop_v, max: 0.05, unit: V, informational: true}
+        - {name: load_release_overshoot_v, max: 0.05, unit: V, informational: true}
+        - {name: load_increase_recovery_s, unit: s, informational: true}
+        - {name: load_release_recovery_s, unit: s, informational: true}
+  - {id: design_review_unseeded, stage: design_review, factor: recall, status: N/A, reason: No independent seeded issue labels or review-task reference exists for this run; included review archive is source material, not a scored candidate review.}
+  - {id: design_review_precision_unseeded, stage: design_review, factor: precision, status: N/A, reason: No independent seeded review output/reference pair exists.}
+  - {id: eco_not_requested, stage: eco, factor: requested_changes, status: N/A, reason: No ECO/change request was part of this schematic-only task.}
+  - {id: eco_scope_not_requested, stage: eco, factor: no_unintended_changes, status: N/A, reason: No ECO/change request was part of this schematic-only task.}
+  - {id: placement_routing_not_applicable, stage: placement_and_routing, factor: connectivity_and_drc, status: N/A, reason: User specified a schematic-only evaluation; no PCB layout was generated.}
+  - {id: via_quality_not_applicable, stage: placement_and_routing, factor: via_quality, status: N/A, reason: No PCB layout or vias exist in this schematic-only run.}
+  - {id: wire_length_not_applicable, stage: placement_and_routing, factor: wire_length_quality, status: N/A, reason: No routed board exists in this schematic-only run.}
+  - {id: board_deliverables_not_applicable, stage: end_to_end_board, factor: required_files, status: N/A, reason: No board manufacturing deliverables were requested or generated.}
+  - {id: board_validity_not_applicable, stage: end_to_end_board, factor: file_validity, status: N/A, reason: No PCB, Gerbers, drill, CPL, or board DRC artifacts exist in this schematic-only run.}
+  - {id: bringup_not_applicable, stage: bring_up_and_debug, factor: root_cause, status: N/A, reason: No physical hardware bring-up/debug task was supplied. Simulation compatibility investigation is evidence context, not board bring-up.}
+  - {id: debug_fix_not_applicable, stage: bring_up_and_debug, factor: fix, status: N/A, reason: No hardware debug fix/ECO was requested.}
+  - {id: debug_retest_not_applicable, stage: bring_up_and_debug, factor: retest, status: N/A, reason: No hardware retest was requested or performed.}
+hard_gates:
+  - id: required_schematic_evidence
+    description: Required schematic, BOM, netlist, and library evidence exists and is parseable.
+    check_ids: [symbol_footprint_files]
+  - id: reference_connectivity
+    description: TI reference buck power-stage connectivity is present in the exported schematic netlist.
+    check_ids: [schematic_net_input, schematic_net_output, schematic_net_ground, schematic_net_switch, schematic_net_feedback]
+  - id: erc_clean
+    description: Final post-simulation KiCad ERC has zero errors and warnings.
+    check_ids: [schematic_erc]
+  - id: nominal_electrical_simulation
+    description: Required nominal startup, steady-state and load-step analyses complete; DC output, 3 A load regulation, and ripple meet the configured comparison envelope.
+    check_ids: [schematic_simulation]
+  - id: reference_regulator_identity
+    description: TPS5430DDA and DDA0008J identity match the TI reference design.
+    check_ids: [component_mpn_package]
+limitations:
+  - Model name and reasoning effort are not recorded in project artifacts; they are reported as unavailable, not inferred.
+  - The earlier stock-ngspice timestep failure is retained as historical evidence; this evaluation uses the later completed measured_results.json run from the experimental ngspice 47 solver.
+  - Simulation uses an experimental, locally patched ngspice 47 build; it is not native PSpice or upstream ngspice validation.
+  - TPS5430 vendor model is unchanged; B340A model coefficients were transcribed from an indexed source and are not byte-verified against a downloaded vendor model.
+  - Simulation is nominal, model-based evidence with simplified passives and no PCB parasitics, thermal, EMI, fault, tolerance-corner, or hardware validation.
+  - Load-step 50 mV droop/overshoot is shown only as an indicative comparison; it is not scored as a mandatory limit. Recovery times are reported without an acceptance limit.
+  - No user-defined output tolerance, input operating range, ripple, transient, startup, thermal, or environmental acceptance requirement beyond 24 V / 5 V / 3 A was provided.
+  - PCB layout, routing, DRC, and manufacturing output are N/A in this schematic-only run.

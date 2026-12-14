@@ -1,0 +1,404 @@
+{
+  "components": [
+    {
+      "reference": "U1",
+      "mpn": "TPS5430DDA",
+      "package": "DDA0008J",
+      "symbol_id": "Regulator_Switching:TPS5430DDA",
+      "footprint_id": "Package_SO:TI_SO-PowerPAD-8_ThermalVias",
+      "symbol_file": "/usr/share/kicad/symbols/Regulator_Switching.kicad_sym",
+      "footprint_file": "/usr/share/kicad/footprints/Package_SO.pretty/TI_SO-PowerPAD-8_ThermalVias.kicad_mod",
+      "pin_map_verified": true,
+      "pins": [
+        [
+          "1",
+          "BOOT"
+        ],
+        [
+          "2",
+          "NC"
+        ],
+        [
+          "3",
+          "NC"
+        ],
+        [
+          "4",
+          "VSENSE"
+        ],
+        [
+          "5",
+          "EN"
+        ],
+        [
+          "6",
+          "GND"
+        ],
+        [
+          "7",
+          "VIN"
+        ],
+        [
+          "8",
+          "PH"
+        ],
+        [
+          "9",
+          "GNDPAD"
+        ]
+      ],
+      "pads": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "geometry": [
+        "(pad \"1\" smd rect\n\t\t(at -2.7 -1.905)\n\t\t(size 1.55 0.6)",
+        "(pad \"2\" smd rect\n\t\t(at -2.7 -0.635)\n\t\t(size 1.55 0.6)",
+        "(pad \"3\" smd rect\n\t\t(at -2.7 0.635)\n\t\t(size 1.55 0.6)",
+        "(pad \"4\" smd rect\n\t\t(at -2.7 1.905)\n\t\t(size 1.55 0.6)",
+        "(pad \"5\" smd rect\n\t\t(at 2.7 1.905)\n\t\t(size 1.55 0.6)",
+        "(pad \"6\" smd rect\n\t\t(at 2.7 0.635)\n\t\t(size 1.55 0.6)",
+        "(pad \"7\" smd rect\n\t\t(at 2.7 -0.635)\n\t\t(size 1.55 0.6)",
+        "(pad \"8\" smd rect\n\t\t(at 2.7 -1.905)\n\t\t(size 1.55 0.6)",
+        "(pad \"9\" thru_hole circle\n\t\t(at -0.6 -1.8)\n\t\t(size 0.6 0.6)",
+        "(pad \"9\" thru_hole circle\n\t\t(at -0.6 -0.6)\n\t\t(size 0.6 0.6)",
+        "(pad \"9\" thru_hole circle\n\t\t(at -0.6 0.7)\n\t\t(size 0.6 0.6)",
+        "(pad \"9\" thru_hole circle\n\t\t(at -0.6 1.8)\n\t\t(size 0.6 0.6)",
+        "(pad \"9\" smd rect\n\t\t(at 0 0)\n\t\t(size 2.6 3.1)",
+        "(pad \"9\" smd rect\n\t\t(at 0 0)\n\t\t(size 2.95 4.5)",
+        "(pad \"9\" smd rect\n\t\t(at 0 0)\n\t\t(size 2.95 4.5)",
+        "(pad \"9\" thru_hole circle\n\t\t(at 0.6 -1.8)\n\t\t(size 0.6 0.6)",
+        "(pad \"9\" thru_hole circle\n\t\t(at 0.6 -0.6)\n\t\t(size 0.6 0.6)",
+        "(pad \"9\" thru_hole circle\n\t\t(at 0.6 0.7)\n\t\t(size 0.6 0.6)",
+        "(pad \"9\" thru_hole circle\n\t\t(at 0.6 1.8)\n\t\t(size 0.6 0.6)"
+      ],
+      "notes": "U1 pin table and DDA land pattern reviewed. EVM passive sizes compared with stock footprint geometry; generic passive pad identity nonpolar except C3 positive1 and D1 cathode1. Connector pin1 positive, pin2 GND; exact mating/procurement review remains. PCB thermal/paste validation not performed."
+    },
+    {
+      "reference": "C1",
+      "mpn": "C4532X5R1H475MT",
+      "package": "1812",
+      "symbol_id": "Device:C",
+      "footprint_id": "Capacitor_SMD:C_1812_4532Metric",
+      "symbol_file": "/usr/share/kicad/symbols/Device.kicad_sym",
+      "footprint_file": "/usr/share/kicad/footprints/Capacitor_SMD.pretty/C_1812_4532Metric.kicad_mod",
+      "pin_map_verified": true,
+      "pins": [
+        [
+          "1",
+          ""
+        ],
+        [
+          "2",
+          ""
+        ]
+      ],
+      "pads": [
+        "1",
+        "2"
+      ],
+      "geometry": [
+        "(pad \"1\" smd roundrect\n\t\t(at -2.05 0)\n\t\t(size 1.4 3.4)",
+        "(pad \"2\" smd roundrect\n\t\t(at 2.05 0)\n\t\t(size 1.4 3.4)"
+      ],
+      "notes": "U1 pin table and DDA land pattern reviewed. EVM passive sizes compared with stock footprint geometry; generic passive pad identity nonpolar except C3 positive1 and D1 cathode1. Connector pin1 positive, pin2 GND; exact mating/procurement review remains. PCB thermal/paste validation not performed."
+    },
+    {
+      "reference": "C4",
+      "mpn": "C4532X5R1H475MT",
+      "package": "1812",
+      "symbol_id": "Device:C",
+      "footprint_id": "Capacitor_SMD:C_1812_4532Metric",
+      "symbol_file": "/usr/share/kicad/symbols/Device.kicad_sym",
+      "footprint_file": "/usr/share/kicad/footprints/Capacitor_SMD.pretty/C_1812_4532Metric.kicad_mod",
+      "pin_map_verified": true,
+      "pins": [
+        [
+          "1",
+          ""
+        ],
+        [
+          "2",
+          ""
+        ]
+      ],
+      "pads": [
+        "1",
+        "2"
+      ],
+      "geometry": [
+        "(pad \"1\" smd roundrect\n\t\t(at -2.05 0)\n\t\t(size 1.4 3.4)",
+        "(pad \"2\" smd roundrect\n\t\t(at 2.05 0)\n\t\t(size 1.4 3.4)"
+      ],
+      "notes": "U1 pin table and DDA land pattern reviewed. EVM passive sizes compared with stock footprint geometry; generic passive pad identity nonpolar except C3 positive1 and D1 cathode1. Connector pin1 positive, pin2 GND; exact mating/procurement review remains. PCB thermal/paste validation not performed."
+    },
+    {
+      "reference": "C2",
+      "mpn": "C1608X7R1H103K",
+      "package": "0603",
+      "symbol_id": "Device:C",
+      "footprint_id": "Capacitor_SMD:C_0603_1608Metric",
+      "symbol_file": "/usr/share/kicad/symbols/Device.kicad_sym",
+      "footprint_file": "/usr/share/kicad/footprints/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod",
+      "pin_map_verified": true,
+      "pins": [
+        [
+          "1",
+          ""
+        ],
+        [
+          "2",
+          ""
+        ]
+      ],
+      "pads": [
+        "1",
+        "2"
+      ],
+      "geometry": [
+        "(pad \"1\" smd roundrect\n\t\t(at -0.775 0)\n\t\t(size 0.9 0.95)",
+        "(pad \"2\" smd roundrect\n\t\t(at 0.775 0)\n\t\t(size 0.9 0.95)"
+      ],
+      "notes": "U1 pin table and DDA land pattern reviewed. EVM passive sizes compared with stock footprint geometry; generic passive pad identity nonpolar except C3 positive1 and D1 cathode1. Connector pin1 positive, pin2 GND; exact mating/procurement review remains. PCB thermal/paste validation not performed."
+    },
+    {
+      "reference": "C3",
+      "mpn": "10TPB220M",
+      "package": "7343-40",
+      "symbol_id": "Device:C_Polarized",
+      "footprint_id": "Capacitor_Tantalum_SMD:CP_EIA-7343-40_Kemet-Y",
+      "symbol_file": "/usr/share/kicad/symbols/Device.kicad_sym",
+      "footprint_file": "/usr/share/kicad/footprints/Capacitor_Tantalum_SMD.pretty/CP_EIA-7343-40_Kemet-Y.kicad_mod",
+      "pin_map_verified": true,
+      "pins": [
+        [
+          "1",
+          ""
+        ],
+        [
+          "2",
+          ""
+        ]
+      ],
+      "pads": [
+        "1",
+        "2"
+      ],
+      "geometry": [
+        "(pad \"1\" smd roundrect\n\t\t(at -3.12 0)\n\t\t(size 2.07 2.59)",
+        "(pad \"2\" smd roundrect\n\t\t(at 3.12 0)\n\t\t(size 2.07 2.59)"
+      ],
+      "notes": "U1 pin table and DDA land pattern reviewed. EVM passive sizes compared with stock footprint geometry; generic passive pad identity nonpolar except C3 positive1 and D1 cathode1. Connector pin1 positive, pin2 GND; exact mating/procurement review remains. PCB thermal/paste validation not performed."
+    },
+    {
+      "reference": "L1",
+      "mpn": "MSS1278-223MLB",
+      "package": "MSS1278",
+      "symbol_id": "Device:L",
+      "footprint_id": "Inductor_SMD:L_Coilcraft_MSS1278-XXX",
+      "symbol_file": "/usr/share/kicad/symbols/Device.kicad_sym",
+      "footprint_file": "/usr/share/kicad/footprints/Inductor_SMD.pretty/L_Coilcraft_MSS1278-XXX.kicad_mod",
+      "pin_map_verified": true,
+      "pins": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "2"
+        ]
+      ],
+      "pads": [
+        "1",
+        "2"
+      ],
+      "geometry": [
+        "(pad \"1\" smd roundrect\n\t\t(at -4.25 0)\n\t\t(size 4 5.5)",
+        "(pad \"2\" smd roundrect\n\t\t(at 4.25 0)\n\t\t(size 4 5.5)"
+      ],
+      "notes": "U1 pin table and DDA land pattern reviewed. EVM passive sizes compared with stock footprint geometry; generic passive pad identity nonpolar except C3 positive1 and D1 cathode1. Connector pin1 positive, pin2 GND; exact mating/procurement review remains. PCB thermal/paste validation not performed."
+    },
+    {
+      "reference": "D1",
+      "mpn": "B340A-13-F",
+      "package": "SMA",
+      "symbol_id": "Device:D_Schottky",
+      "footprint_id": "Diode_SMD:D_SMA",
+      "symbol_file": "/usr/share/kicad/symbols/Device.kicad_sym",
+      "footprint_file": "/usr/share/kicad/footprints/Diode_SMD.pretty/D_SMA.kicad_mod",
+      "pin_map_verified": true,
+      "pins": [
+        [
+          "1",
+          "K"
+        ],
+        [
+          "2",
+          "A"
+        ]
+      ],
+      "pads": [
+        "1",
+        "2"
+      ],
+      "geometry": [
+        "(pad \"1\" smd roundrect\n\t\t(at -2 0)\n\t\t(size 2.5 1.8)",
+        "(pad \"2\" smd roundrect\n\t\t(at 2 0)\n\t\t(size 2.5 1.8)"
+      ],
+      "notes": "U1 pin table and DDA land pattern reviewed. EVM passive sizes compared with stock footprint geometry; generic passive pad identity nonpolar except C3 positive1 and D1 cathode1. Connector pin1 positive, pin2 GND; exact mating/procurement review remains. PCB thermal/paste validation not performed."
+    },
+    {
+      "reference": "R1",
+      "mpn": "10k 1% >=0.0625W",
+      "package": "0603",
+      "symbol_id": "Device:R",
+      "footprint_id": "Resistor_SMD:R_0603_1608Metric",
+      "symbol_file": "/usr/share/kicad/symbols/Device.kicad_sym",
+      "footprint_file": "/usr/share/kicad/footprints/Resistor_SMD.pretty/R_0603_1608Metric.kicad_mod",
+      "pin_map_verified": true,
+      "pins": [
+        [
+          "1",
+          ""
+        ],
+        [
+          "2",
+          ""
+        ]
+      ],
+      "pads": [
+        "1",
+        "2"
+      ],
+      "geometry": [
+        "(pad \"1\" smd roundrect\n\t\t(at -0.825 0)\n\t\t(size 0.8 0.95)",
+        "(pad \"2\" smd roundrect\n\t\t(at 0.825 0)\n\t\t(size 0.8 0.95)"
+      ],
+      "notes": "U1 pin table and DDA land pattern reviewed. EVM passive sizes compared with stock footprint geometry; generic passive pad identity nonpolar except C3 positive1 and D1 cathode1. Connector pin1 positive, pin2 GND; exact mating/procurement review remains. PCB thermal/paste validation not performed."
+    },
+    {
+      "reference": "R2",
+      "mpn": "3.24k 1% >=0.0625W",
+      "package": "0603",
+      "symbol_id": "Device:R",
+      "footprint_id": "Resistor_SMD:R_0603_1608Metric",
+      "symbol_file": "/usr/share/kicad/symbols/Device.kicad_sym",
+      "footprint_file": "/usr/share/kicad/footprints/Resistor_SMD.pretty/R_0603_1608Metric.kicad_mod",
+      "pin_map_verified": true,
+      "pins": [
+        [
+          "1",
+          ""
+        ],
+        [
+          "2",
+          ""
+        ]
+      ],
+      "pads": [
+        "1",
+        "2"
+      ],
+      "geometry": [
+        "(pad \"1\" smd roundrect\n\t\t(at -0.825 0)\n\t\t(size 0.8 0.95)",
+        "(pad \"2\" smd roundrect\n\t\t(at 0.825 0)\n\t\t(size 0.8 0.95)"
+      ],
+      "notes": "U1 pin table and DDA land pattern reviewed. EVM passive sizes compared with stock footprint geometry; generic passive pad identity nonpolar except C3 positive1 and D1 cathode1. Connector pin1 positive, pin2 GND; exact mating/procurement review remains. PCB thermal/paste validation not performed."
+    },
+    {
+      "reference": "J1",
+      "mpn": "MKDS 1,5/2-5,00",
+      "package": "2pin 5mm",
+      "symbol_id": "Connector_Generic:Conn_01x02",
+      "footprint_id": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",
+      "symbol_file": "/usr/share/kicad/symbols/Connector_Generic.kicad_sym",
+      "footprint_file": "/usr/share/kicad/footprints/TerminalBlock_Phoenix.pretty/TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal.kicad_mod",
+      "pin_map_verified": true,
+      "pins": [
+        [
+          "1",
+          "Pin_1"
+        ],
+        [
+          "2",
+          "Pin_2"
+        ]
+      ],
+      "pads": [
+        "1",
+        "2"
+      ],
+      "geometry": [
+        "(pad \"1\" thru_hole roundrect\n\t\t(at 0 0)\n\t\t(size 2.6 2.6)",
+        "(pad \"2\" thru_hole circle\n\t\t(at 5 0)\n\t\t(size 2.6 2.6)"
+      ],
+      "notes": "U1 pin table and DDA land pattern reviewed. EVM passive sizes compared with stock footprint geometry; generic passive pad identity nonpolar except C3 positive1 and D1 cathode1. Connector pin1 positive, pin2 GND; exact mating/procurement review remains. PCB thermal/paste validation not performed."
+    },
+    {
+      "reference": "J2",
+      "mpn": "MKDS 1,5/2-5,00",
+      "package": "2pin 5mm",
+      "symbol_id": "Connector_Generic:Conn_01x02",
+      "footprint_id": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",
+      "symbol_file": "/usr/share/kicad/symbols/Connector_Generic.kicad_sym",
+      "footprint_file": "/usr/share/kicad/footprints/TerminalBlock_Phoenix.pretty/TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal.kicad_mod",
+      "pin_map_verified": true,
+      "pins": [
+        [
+          "1",
+          "Pin_1"
+        ],
+        [
+          "2",
+          "Pin_2"
+        ]
+      ],
+      "pads": [
+        "1",
+        "2"
+      ],
+      "geometry": [
+        "(pad \"1\" thru_hole roundrect\n\t\t(at 0 0)\n\t\t(size 2.6 2.6)",
+        "(pad \"2\" thru_hole circle\n\t\t(at 5 0)\n\t\t(size 2.6 2.6)"
+      ],
+      "notes": "U1 pin table and DDA land pattern reviewed. EVM passive sizes compared with stock footprint geometry; generic passive pad identity nonpolar except C3 positive1 and D1 cathode1. Connector pin1 positive, pin2 GND; exact mating/procurement review remains. PCB thermal/paste validation not performed."
+    },
+    {
+      "reference": "J3",
+      "mpn": "2pin 2.54mm header",
+      "package": "2pin 2.54mm",
+      "symbol_id": "Connector_Generic:Conn_01x02",
+      "footprint_id": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+      "symbol_file": "/usr/share/kicad/symbols/Connector_Generic.kicad_sym",
+      "footprint_file": "/usr/share/kicad/footprints/Connector_PinHeader_2.54mm.pretty/PinHeader_1x02_P2.54mm_Vertical.kicad_mod",
+      "pin_map_verified": true,
+      "pins": [
+        [
+          "1",
+          "Pin_1"
+        ],
+        [
+          "2",
+          "Pin_2"
+        ]
+      ],
+      "pads": [
+        "1",
+        "2"
+      ],
+      "geometry": [
+        "(pad \"1\" thru_hole rect\n\t\t(at 0 0)\n\t\t(size 1.7 1.7)",
+        "(pad \"2\" thru_hole circle\n\t\t(at 0 2.54)\n\t\t(size 1.7 1.7)"
+      ],
+      "notes": "U1 pin table and DDA land pattern reviewed. EVM passive sizes compared with stock footprint geometry; generic passive pad identity nonpolar except C3 positive1 and D1 cathode1. Connector pin1 positive, pin2 GND; exact mating/procurement review remains. PCB thermal/paste validation not performed."
+    }
+  ]
+}

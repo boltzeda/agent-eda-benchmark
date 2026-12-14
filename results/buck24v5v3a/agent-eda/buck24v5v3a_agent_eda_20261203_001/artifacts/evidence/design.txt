@@ -1,0 +1,29 @@
+24 V to 5 V / 3 A buck converter
+
+User requirements: 24 V input, 5 V output, 3 A; schematic only.
+Engineering assumptions: regulated positive DC input; 24 V nominal, 19.2–28.8 V design envelope; common input/output ground, no isolation; indoor bench/industrial DC use, initial evaluation at 25 C. Not designed for automotive load dump, reverse polarity, mains, outdoor wiring or safety-critical loads. Input must be current-limited/fused upstream. Ripple, load-transient limits and maximum ambient temperature are not user requirements; remain unspecified.
+
+Selected topology: asynchronous buck, internally compensated TPS5430DDA (not TPS5431). Primary evidence: TI TPS543x datasheet SLVS632L, section 7.2.2, Fig 7-9 (10–35 V to 5 V/3 A); TI SLVU157A evaluation board and BOM. Alternative architecture considered: LT8609A-5 synchronous regulator/DC2958A-B (not pin-compatible; not used).
+Sources:
+https://www.ti.com/lit/ds/symlink/tps5430.pdf
+https://www.ti.com/lit/ug/slvu157a/slvu157a.pdf
+https://www.analog.com/en/products/lt8609.html
+
+Block: input/output interfaces
+J1 pin 1 +24V, pin 2 GND. J2 pin 1 +5V, pin 2 GND. J3 pin 1 ENA, pin 2 GND; open = enabled, short = disabled. Never connect ENA to 24V. Connectors: Phoenix MKDS 1,5/2-5,00 2-position 5 mm pitch assumed assembly choice.
+
+Block: buck regulator / power stage
+U1 TPS5430DDA: 1 BOOT, 2 and 3 NC (leave unconnected), 4 VSENSE -> FB, 5 EN -> ENA, 6 GND, 7 VIN -> +24V, 8 PH -> SW, exposed pad 9 -> GND.
+C1 and C4: each 4.7 uF, 50 V, 20%, X5R/X7R 1812, +24V to GND. Reference MPN C4532X5R1H475MT; verify ordering suffix at procurement. Maintain effective capacitance under DC bias and sufficient ripple-current rating.
+C2: 10 nF, 50 V, 10%, X7R 0603, BOOT to SW; reference C1608X7R1H103K.
+L1: 22 uH, 20%, Coilcraft MSS1278-223MLB, SW to +5V; reference max DCR 50 milliohm, reference current rating 3.6 A. Check inductance-vs-current and fault saturation for final board.
+D1: Diodes Inc B340A-13-F, SMA, 40 V, 3 A Schottky; cathode pad 1 to SW, anode pad 2 to GND. Thermal performance requires substantial copper; estimate about 1.2 W loss at 24V/full load with 0.5V forward drop. Do not assume 3A package rating alone guarantees adequate cooling.
+C3: Panasonic/Sanyo 10TPB220M, 220 uF, 10 V, 20%, POSCAP, 40 milliohm max ESR, 7343 case, 4 mm maximum height; positive pad 1 +5V, negative pad 2 GND. Do not substitute all-ceramic output without redesigning loop compensation. Datasheet allows small bypass but none added here.
+R1: upper resistor, +5V to FB, 10.0 kohm, 1%, 0603, >=0.0625W.
+R2: lower resistor, FB to GND, 3.24 kohm, 1%, 0603, >=0.0625W.
+Expected nominal DC setpoint: 1.221*(1+10000/3240); calculation recorded separately. Not an exact 5.000V precision supply.
+Power symbols and PWR_FLAG are schematic-only, not physical BOM parts.
+
+Layout requirements for a future board: minimize VIN-capacitor/U1/D1 hot loop; C1/C4 immediately adjacent to VIN/GND; short C2 BOOT–PH loop; keep SW copper compact and away from FB; sense +5V at C3; tie GND pin and exposed pad to a solid ground plane with thermal vias. Do not build switching power stage on solderless breadboard. Thermal, EMI and physical 3A operation require board-level testing; no PCB requested.
+
+Simulation plan: original TI plaintext TPS5430_TRANS model, 2014 Final 1.00, terminal order BOOT ENA GND NC NC1 PAD PH VIN VSENSE; map to package 1,5,6,2,3,9,8,7,4. 24 V ramp over 100 us, 1.666666667 ohm load, transient to 15 ms at 25 C. Observe startup, PH switching, feedback, inductor current, mean output and ripple. Reference-voltage/divider tolerance bounds used only for static output check; ripple/transient acceptance UNKNOWN/NEEDS REQUIREMENT. L modeled nominal linear 22uH +50m DCR, C3 220uF+40m ESR, input ideal capacitors; diode generic illustrative electrical model, not vendor-exact B340A model. No loss/efficiency, thermal, EMI, faults, tolerances or saturation validation from this simulation. Simulation model original file retained byte-for-byte. PSpice compatibility must be checked; failed compatibility is not a simulation pass.

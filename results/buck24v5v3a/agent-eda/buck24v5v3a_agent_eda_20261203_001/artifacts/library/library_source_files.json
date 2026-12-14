@@ -1,0 +1,170 @@
+[
+  {
+    "ref": "U1",
+    "kind": "symbol",
+    "source": "/usr/share/kicad/symbols/Regulator_Switching.kicad_sym",
+    "run_path": "artifacts/library/source_files/symbols/Regulator_Switching.kicad_sym",
+    "copied": true
+  },
+  {
+    "ref": "U1",
+    "kind": "footprint",
+    "source": "/usr/share/kicad/footprints/Package_SO.pretty/TI_SO-PowerPAD-8_ThermalVias.kicad_mod",
+    "run_path": "artifacts/library/source_files/footprints/TI_SO-PowerPAD-8_ThermalVias.kicad_mod",
+    "copied": true
+  },
+  {
+    "ref": "C1",
+    "kind": "symbol",
+    "source": "/usr/share/kicad/symbols/Device.kicad_sym",
+    "run_path": "artifacts/library/source_files/symbols/Device.kicad_sym",
+    "copied": true
+  },
+  {
+    "ref": "C1",
+    "kind": "footprint",
+    "source": "/usr/share/kicad/footprints/Capacitor_SMD.pretty/C_1812_4532Metric.kicad_mod",
+    "run_path": "artifacts/library/source_files/footprints/C_1812_4532Metric.kicad_mod",
+    "copied": true
+  },
+  {
+    "ref": "C4",
+    "kind": "symbol",
+    "source": "/usr/share/kicad/symbols/Device.kicad_sym",
+    "run_path": "artifacts/library/source_files/symbols/Device.kicad_sym",
+    "copied": true
+  },
+  {
+    "ref": "C4",
+    "kind": "footprint",
+    "source": "/usr/share/kicad/footprints/Capacitor_SMD.pretty/C_1812_4532Metric.kicad_mod",
+    "run_path": "artifacts/library/source_files/footprints/C_1812_4532Metric.kicad_mod",
+    "copied": true
+  },
+  {
+    "ref": "C2",
+    "kind": "symbol",
+    "source": "/usr/share/kicad/symbols/Device.kicad_sym",
+    "run_path": "artifacts/library/source_files/symbols/Device.kicad_sym",
+    "copied": true
+  },
+  {
+    "ref": "C2",
+    "kind": "footprint",
+    "source": "/usr/share/kicad/footprints/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod",
+    "run_path": "artifacts/library/source_files/footprints/C_0603_1608Metric.kicad_mod",
+    "copied": true
+  },
+  {
+    "ref": "C3",
+    "kind": "symbol",
+    "source": "/usr/share/kicad/symbols/Device.kicad_sym",
+    "run_path": "artifacts/library/source_files/symbols/Device.kicad_sym",
+    "copied": true
+  },
+  {
+    "ref": "C3",
+    "kind": "footprint",
+    "source": "/usr/share/kicad/footprints/Capacitor_Tantalum_SMD.pretty/CP_EIA-7343-40_Kemet-Y.kicad_mod",
+    "run_path": "artifacts/library/source_files/footprints/CP_EIA-7343-40_Kemet-Y.kicad_mod",
+    "copied": true
+  },
+  {
+    "ref": "L1",
+    "kind": "symbol",
+    "source": "/usr/share/kicad/symbols/Device.kicad_sym",
+    "run_path": "artifacts/library/source_files/symbols/Device.kicad_sym",
+    "copied": true
+  },
+  {
+    "ref": "L1",
+    "kind": "footprint",
+    "source": "/usr/share/kicad/footprints/Inductor_SMD.pretty/L_Coilcraft_MSS1278-XXX.kicad_mod",
+    "run_path": "artifacts/library/source_files/footprints/L_Coilcraft_MSS1278-XXX.kicad_mod",
+    "copied": true
+  },
+  {
+    "ref": "D1",
+    "kind": "symbol",
+    "source": "/usr/share/kicad/symbols/Device.kicad_sym",
+    "run_path": "artifacts/library/source_files/symbols/Device.kicad_sym",
+    "copied": true
+  },
+  {
+    "ref": "D1",
+    "kind": "footprint",
+    "source": "/usr/share/kicad/footprints/Diode_SMD.pretty/D_SMA.kicad_mod",
+    "run_path": "artifacts/library/source_files/footprints/D_SMA.kicad_mod",
+    "copied": true
+  },
+  {
+    "ref": "R1",
+    "kind": "symbol",
+    "source": "/usr/share/kicad/symbols/Device.kicad_sym",
+    "run_path": "artifacts/library/source_files/symbols/Device.kicad_sym",
+    "copied": true
+  },
+  {
+    "ref": "R1",
+    "kind": "footprint",
+    "source": "/usr/share/kicad/footprints/Resistor_SMD.pretty/R_0603_1608Metric.kicad_mod",
+    "run_path": "artifacts/library/source_files/footprints/R_0603_1608Metric.kicad_mod",
+    "copied": true
+  },
+  {
+    "ref": "R2",
+    "kind": "symbol",
+    "source": "/usr/share/kicad/symbols/Device.kicad_sym",
+    "run_path": "artifacts/library/source_files/symbols/Device.kicad_sym",
+    "copied": true
+  },
+  {
+    "ref": "R2",
+    "kind": "footprint",
+    "source": "/usr/share/kicad/footprints/Resistor_SMD.pretty/R_0603_1608Metric.kicad_mod",
+    "run_path": "artifacts/library/source_files/footprints/R_0603_1608Metric.kicad_mod",
+    "copied": true
+  },
+  {
+    "ref": "J1",
+    "kind": "symbol",
+    "source": "/usr/share/kicad/symbols/Connector_Generic.kicad_sym",
+    "run_path": "artifacts/library/source_files/symbols/Connector_Generic.kicad_sym",
+    "copied": true
+  },
+  {
+    "ref": "J1",
+    "kind": "footprint",
+    "source": "/usr/share/kicad/footprints/TerminalBlock_Phoenix.pretty/TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal.kicad_mod",
+    "run_path": "artifacts/library/source_files/footprints/TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal.kicad_mod",
+    "copied": true
+  },
+  {
+    "ref": "J2",
+    "kind": "symbol",
+    "source": "/usr/share/kicad/symbols/Connector_Generic.kicad_sym",
+    "run_path": "artifacts/library/source_files/symbols/Connector_Generic.kicad_sym",
+    "copied": true
+  },
+  {
+    "ref": "J2",
+    "kind": "footprint",
+    "source": "/usr/share/kicad/footprints/TerminalBlock_Phoenix.pretty/TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal.kicad_mod",
+    "run_path": "artifacts/library/source_files/footprints/TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal.kicad_mod",
+    "copied": true
+  },
+  {
+    "ref": "J3",
+    "kind": "symbol",
+    "source": "/usr/share/kicad/symbols/Connector_Generic.kicad_sym",
+    "run_path": "artifacts/library/source_files/symbols/Connector_Generic.kicad_sym",
+    "copied": true
+  },
+  {
+    "ref": "J3",
+    "kind": "footprint",
+    "source": "/usr/share/kicad/footprints/Connector_PinHeader_2.54mm.pretty/PinHeader_1x02_P2.54mm_Vertical.kicad_mod",
+    "run_path": "artifacts/library/source_files/footprints/PinHeader_1x02_P2.54mm_Vertical.kicad_mod",
+    "copied": true
+  }
+]

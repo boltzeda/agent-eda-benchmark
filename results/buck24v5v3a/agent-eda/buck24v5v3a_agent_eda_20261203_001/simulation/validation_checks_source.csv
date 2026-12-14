@@ -1,0 +1,6 @@
+Check,Status,Result
+startup,PASS indicative timing benchmark,"{""result"": {""status"": ""COMPLETE"", ""target_output_v"": 4.989518518518518, ""streamed_end_s"": 0.014, ""streamed_output_at_end_v"": 4.979280610021699, ""streamed_points"": 5079791, ""mean_inductor_13_14ms_a"": 3.0003766181565776, ""mean_output_13_14ms_v"": 4.987131367639258, ""ripple_13_14ms_vpp"": 0.01573036932923344, ""mean_load_13_14ms_a"": 3.0, ""t10_s"": 0.0007720958322463424, ""t90_s"": 0.007140412734940363, ""rise_10_90_s"": 0.006368316902694021, ""peak_output_v"": 5.041770224438915, ""overshoot_above_final_mean_v"": 0.05463885679965674}}"
+5V output,PASS nominal simulation within derived tolerance envelope,"{""value_v"": 4.987136721584328}"
+3A full load,PASS nominal constant-current regulation,"{""load_a"": 3.0}"
+output ripple,PASS 30mV design benchmark,"{""value_vpp"": 0.015739470000000644}"
+load transient,FAIL 50mV EVM typical benchmark; user acceptance limit unspecified,"{""droop_v"": 0.08211795434417102, ""overshoot_v"": 0.07583152613923527}"

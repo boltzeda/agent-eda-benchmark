@@ -1,0 +1,366 @@
+{
+  "source_project": "/home/boltzmann17/Pcb_eda/generated/buck_24v_5v_3a",
+  "created_from": "project evidence copied without editing the source project",
+  "files": [
+    {
+      "path": "artifacts/bom.csv",
+      "size_bytes": 4489,
+      "sha256": "70e39ef574e455fdfd7241bdfaadca4e612cb8e8c07579332ce27fbd66d86218"
+    },
+    {
+      "path": "artifacts/evidence/calculations.json",
+      "size_bytes": 219,
+      "sha256": "75d6df7ef64b7b489fe3a90b0498921df47743fc0ad5c44efd1d85eea336c77f"
+    },
+    {
+      "path": "artifacts/evidence/candidate_claims.json",
+      "size_bytes": 348,
+      "sha256": "46afbcde32ba0f19401994f44c1fe7a515895aab0639fad16abcf20b6128f11d"
+    },
+    {
+      "path": "artifacts/evidence/design.txt",
+      "size_bytes": 4083,
+      "sha256": "dbb389720c0a68d6c77c4ba8c0700f3660d4300308d5e6b4b4de766cfd2efb17"
+    },
+    {
+      "path": "artifacts/evidence/historical_verification_summary.json",
+      "size_bytes": 1254,
+      "sha256": "334bdee01d66beab543245e21639dcbe4b590b34c57e53fc1fbc0e62e0de6074"
+    },
+    {
+      "path": "artifacts/evidence/project_README.txt",
+      "size_bytes": 5501,
+      "sha256": "14d63866850fdc361af612bf077b0da68c0fcc9747ccb2ee83c62edc0f6e6d84"
+    },
+    {
+      "path": "artifacts/evidence/reference_calculations.json",
+      "size_bytes": 800,
+      "sha256": "51714c510a7d638ae4513c6eb6bd1c66633109f4a1cd19ddf3c6bd60a360e1a3"
+    },
+    {
+      "path": "artifacts/evidence/schematic.pdf",
+      "size_bytes": 56166,
+      "sha256": "3875b1cf9056274c09c11e30009b29e8d0738f3a154ff2d8b3b4ba90712e9a55"
+    },
+    {
+      "path": "artifacts/evidence/selection.json",
+      "size_bytes": 677,
+      "sha256": "626a800e0a467699a5be56813ff8644292d0fe0c38c434a2aab2ac9d47f4919e"
+    },
+    {
+      "path": "artifacts/evidence/ti_tps5430_datasheet.pdf",
+      "size_bytes": 2200691,
+      "sha256": "7b79bdb7b425c81987920c102d2c115647e510f4c4591fd1c5f9c54b2998b434"
+    },
+    {
+      "path": "artifacts/evidence/ti_tps5430_evm_guide.pdf",
+      "size_bytes": 768858,
+      "sha256": "2df5774cbe1c62d41b65141f56d73cc218b8dd89fa25bf58d6c667dab0a07934"
+    },
+    {
+      "path": "artifacts/evidence/verify_design.py",
+      "size_bytes": 4152,
+      "sha256": "0b5fddfad84c5060a6533271b60577f586512896235ba468f3a530b9e7bb4913"
+    },
+    {
+      "path": "artifacts/library/audit_libraries.py",
+      "size_bytes": 2884,
+      "sha256": "dc516e20c861fbb7c44da3fc652a7169e2791bf3cc5726188e7eb2e3395d6aba"
+    },
+    {
+      "path": "artifacts/library/library_audit.log",
+      "size_bytes": 2697,
+      "sha256": "c1e240a9d03d0741690fe948600d45088947eeb43bcaae1b854327c5044823a0"
+    },
+    {
+      "path": "artifacts/library/library_mapping.json",
+      "size_bytes": 14762,
+      "sha256": "dc56a36d346664d5288b5f6608095a928af7fbffc985797b63831aad6fbd09ab"
+    },
+    {
+      "path": "artifacts/library/library_source_files.json",
+      "size_bytes": 5775,
+      "sha256": "94933f459a2d52d48f763880ae0d25430b8c4f35ef1943fdab021a2c98d18f15"
+    },
+    {
+      "path": "artifacts/library/source_files/footprints/CP_EIA-7343-40_Kemet-Y.kicad_mod",
+      "size_bytes": 2479,
+      "sha256": "bb1f74b762ba61d9b973b85b6a6920ff612bd3aa1083ca5cbca3d852e879bbef"
+    },
+    {
+      "path": "artifacts/library/source_files/footprints/C_0603_1608Metric.kicad_mod",
+      "size_bytes": 1928,
+      "sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405"
+    },
+    {
+      "path": "artifacts/library/source_files/footprints/C_1812_4532Metric.kicad_mod",
+      "size_bytes": 1928,
+      "sha256": "55049cf1f23070ef96b5a248163237009cf6f89b4690a42b422ce69a5832911d"
+    },
+    {
+      "path": "artifacts/library/source_files/footprints/D_SMA.kicad_mod",
+      "size_bytes": 4551,
+      "sha256": "f7cba3b52ed8b34dce89170722de58324eac04e9e61a095e0eab37b9ca93cb7f"
+    },
+    {
+      "path": "artifacts/library/source_files/footprints/L_Coilcraft_MSS1278-XXX.kicad_mod",
+      "size_bytes": 3983,
+      "sha256": "42419b3753c13da295dbbe81c205a40502e4acd1be87ab96a4b6a31e4d832c65"
+    },
+    {
+      "path": "artifacts/library/source_files/footprints/PinHeader_1x02_P2.54mm_Vertical.kicad_mod",
+      "size_bytes": 2809,
+      "sha256": "5301303268f72ba9cc94b7fdbac355951933e6854272ce8d300b679b86b5d45d"
+    },
+    {
+      "path": "artifacts/library/source_files/footprints/R_0603_1608Metric.kicad_mod",
+      "size_bytes": 1943,
+      "sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23"
+    },
+    {
+      "path": "artifacts/library/source_files/footprints/TI_SO-PowerPAD-8_ThermalVias.kicad_mod",
+      "size_bytes": 6531,
+      "sha256": "c7c3381c10f57db71eac45220440584ee79a537de636a8a45a52b598e41e0321"
+    },
+    {
+      "path": "artifacts/library/source_files/footprints/TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal.kicad_mod",
+      "size_bytes": 4443,
+      "sha256": "7ba33bb8369885b750d1064ee9f8084caf546c5d71a1549c30f47b25598503d4"
+    },
+    {
+      "path": "artifacts/library/source_files/symbols/Connector_Generic.kicad_sym",
+      "size_bytes": 6815982,
+      "sha256": "b40057d620867e58e8c3d1be9ab822bba6955e76ccfc566fd0945eedcf527fd3"
+    },
+    {
+      "path": "artifacts/library/source_files/symbols/Device.kicad_sym",
+      "size_bytes": 2425982,
+      "sha256": "cc7d5a089834f310cfa2e1495606279cd5f0147d129da959de3e4660adf2306e"
+    },
+    {
+      "path": "artifacts/library/source_files/symbols/Regulator_Switching.kicad_sym",
+      "size_bytes": 2681834,
+      "sha256": "c224dd4dba6715b5c6646085717845c8f3326f3dc4806026d7ccd1f07c9c012e"
+    },
+    {
+      "path": "artifacts/netlist/actual.xml",
+      "size_bytes": 27161,
+      "sha256": "0a86dbb6732a600dbfdaaf6eb64098a0cdb9409b0d83042d467172e01af74a0c"
+    },
+    {
+      "path": "artifacts/schematic/buck_24v_5v_3a.json",
+      "size_bytes": 24985,
+      "sha256": "0fab4f2f2439125397838b37c5dd8c2daf262ca6cdc2d337435dd68f40c64875"
+    },
+    {
+      "path": "artifacts/schematic/converter.kicad_sch",
+      "size_bytes": 69436,
+      "sha256": "75b7f33e6b9baadb5c0d85288d3d3f694dc929eabbbb9a24edd0c93abff18db8"
+    },
+    {
+      "path": "artifacts/schematic/generate.py",
+      "size_bytes": 3228,
+      "sha256": "7655ea261afcb33e59cdf65dc5b2deb682a57a539de24e7b3e3c6d01ff9de783"
+    },
+    {
+      "path": "artifacts/schematic/schematic.kicad_pro",
+      "size_bytes": 1498,
+      "sha256": "eb12660eee12e04f70bf0364526fb4d26ed572ce79d006137b15767f139ca080"
+    },
+    {
+      "path": "artifacts/schematic/schematic.kicad_sch",
+      "size_bytes": 966,
+      "sha256": "56436e7c3a22f989edd88c95c4e363ece46ab5842f6bb0a421640a2b88d8e1fe"
+    },
+    {
+      "path": "artifacts/schematic/schematic.net",
+      "size_bytes": 19305,
+      "sha256": "fba28dfc38f2f50bc666674359607f156077d7562eadf68f54a808279cd3077c"
+    },
+    {
+      "path": "artifacts/schematic/schematic_layout.json",
+      "size_bytes": 5325,
+      "sha256": "cb0dbf67a212184043a9226b4d86d1c1fe902a3b4fb0476f9d769a8596802968"
+    },
+    {
+      "path": "evaluation/benchmark_report.json",
+      "size_bytes": 37931,
+      "sha256": "3512540a59fc15d44cb7cf39f2b31b0a02abad4266e6146dbf4e115d7b70a5ad"
+    },
+    {
+      "path": "evaluation/benchmark_report.md",
+      "size_bytes": 16656,
+      "sha256": "aa3bb3e9f8a3dff3ed6c7b77a386fe741d33836ab886fefe772bbb0bb9519dcd"
+    },
+    {
+      "path": "evaluation/case.yaml",
+      "size_bytes": 11801,
+      "sha256": "ae5c1097ffaffd3a8275e89beb4db4da39cdbdf12d718b4cb4e21cbaddde5633"
+    },
+    {
+      "path": "evaluation/rubric.yaml",
+      "size_bytes": 1832,
+      "sha256": "601900af0548d1eba4681666a79103a359373f6a2756c2f73bec487612f792b1"
+    },
+    {
+      "path": "reports/deliverables.json",
+      "size_bytes": 378,
+      "sha256": "cf0d06f11dd390a0e53d648644b43a46871a79fad94c6ab26de4dad9b43d7157"
+    },
+    {
+      "path": "reports/erc.json",
+      "size_bytes": 268,
+      "sha256": "02cae63f91a032535c72771c30b9e18f9504103071b63d5f6dd892649b679d4c"
+    },
+    {
+      "path": "reports/erc_postsim_source.json",
+      "size_bytes": 1170,
+      "sha256": "d05ad2177b35507bbf3a7e99b14725543d35e36f4ce8f4bd1ab48352888d6270"
+    },
+    {
+      "path": "reports/simulation.json",
+      "size_bytes": 2628,
+      "sha256": "1e63da5c570e42c428e802ccc0a50b3d245a736c74a591e2f87909195bffcdc4"
+    },
+    {
+      "path": "run.json",
+      "size_bytes": 2397,
+      "sha256": "f95af298d73cdbe824838e6e8494c3dafb29c8edc86768ef818e2126be4c5f0c"
+    },
+    {
+      "path": "simulation/TPS5430_TRANS.LIB",
+      "size_bytes": 20336,
+      "sha256": "734997e39194a54d9404b6577a54bb296d022b496b04aa642461664b5fb09a96"
+    },
+    {
+      "path": "simulation/VALIDATION_REPORT.txt",
+      "size_bytes": 10861,
+      "sha256": "8fadd5c230cc0a91f470490bb2f30e3c93c9cb19faf182efd6b857f590881d90"
+    },
+    {
+      "path": "simulation/load_transient/execution.json",
+      "size_bytes": 112,
+      "sha256": "e37c897aec77cd88f0b11dc0c236389f80265143f47ec5722f43205815b1c1a7"
+    },
+    {
+      "path": "simulation/load_transient/run.log",
+      "size_bytes": 74715,
+      "sha256": "970e9fac3abf25103914aaa730a7d38c0dc521d9567e9617de2fdcd2aacad804"
+    },
+    {
+      "path": "simulation/load_transient/run_metadata.json",
+      "size_bytes": 1164,
+      "sha256": "c983dd38f42a85acd26ec57f003239219918292eeb82289c5eebf6f5253b8aab"
+    },
+    {
+      "path": "simulation/load_transient/test.cir",
+      "size_bytes": 1317,
+      "sha256": "7d8d169b0552e10bc7002242ce6b20837c069978b06860fb247072a395e6b0ef"
+    },
+    {
+      "path": "simulation/load_transient/waveform.dat",
+      "size_bytes": 194865034,
+      "sha256": "759555203634e19abf0a13438db3de7f355f956e1c943bfb8517d9d5a301d63c"
+    },
+    {
+      "path": "simulation/load_transient/waveform.raw",
+      "size_bytes": 96651800,
+      "sha256": "0710c197d4fc9f7d9d487da7da4a02a5c8abbd8e2b67539cf53372f1bb1b6434"
+    },
+    {
+      "path": "simulation/measured_results_source.json",
+      "size_bytes": 4200,
+      "sha256": "e6c1ba457f4660b0aa3b2e4a4745fb89d4751c23f2db718197a86124c4ecc336"
+    },
+    {
+      "path": "simulation/ngspice47_numerical_and_compatibility.patch",
+      "size_bytes": 12229,
+      "sha256": "e0ed40e1a2fd45a8c080a5c40063514a198faa4571dc665494ef4d51eae80fc8"
+    },
+    {
+      "path": "simulation/ngspice_version.txt",
+      "size_bytes": 449,
+      "sha256": "8c01df3926fb5a963146150a2f51aea7c94e14bfafc6a00169c2b21103ab2140"
+    },
+    {
+      "path": "simulation/plots/load_transient.png",
+      "size_bytes": 47530,
+      "sha256": "6d20dc85a3860cc1656fe3d4dd215cf3d916742e36ed053fdd450d271b2494f3"
+    },
+    {
+      "path": "simulation/plots/startup.png",
+      "size_bytes": 49469,
+      "sha256": "634e63385d3b0d3b158343aa80138adfc921ab2a2f9959ea6c7dda4d8c60175e"
+    },
+    {
+      "path": "simulation/plots/steady_ripple.png",
+      "size_bytes": 76729,
+      "sha256": "8e7509da8c0d739eba6ee00c8c1da5374798d557544adc9b1d06404f1adc1442"
+    },
+    {
+      "path": "simulation/plots/steady_settling.png",
+      "size_bytes": 43065,
+      "sha256": "757a1312cf5f29d144d947f12c79df36a25edec6ab58fa3c879948ba2f87bf42"
+    },
+    {
+      "path": "simulation/solver_manifest.json",
+      "size_bytes": 1495,
+      "sha256": "8a3c9be4ee2f6f2abe84763f148fe3a94adeecf8909c4d36dd068ee84bc563b5"
+    },
+    {
+      "path": "simulation/startup/execution.json",
+      "size_bytes": 111,
+      "sha256": "e28359531809d928d99ad0dde78bb9a218c505c889fad09eb5081a25f3636617"
+    },
+    {
+      "path": "simulation/startup/run.log",
+      "size_bytes": 51930,
+      "sha256": "be8a5a07cec1eb33a5483678b17a0ab61a300f242688b1ca561d103dc8a8b022"
+    },
+    {
+      "path": "simulation/startup/test.cir",
+      "size_bytes": 1001,
+      "sha256": "f404077b846a2300a2f32759f9308ec2ff617acfcbda71b3012034d608ebdc95"
+    },
+    {
+      "path": "simulation/startup/waveform.raw",
+      "size_bytes": 406383724,
+      "sha256": "f0e90f1346e65a9675a444c81522af4afd0364028770b8c34a218ebb5cc734ac"
+    },
+    {
+      "path": "simulation/steady_state/execution.json",
+      "size_bytes": 111,
+      "sha256": "3ed7a5eb866879f687dd213ccf3e0c4876b3db1cae2f16ba968747ca2122116f"
+    },
+    {
+      "path": "simulation/steady_state/run.log",
+      "size_bytes": 75266,
+      "sha256": "4e7b73891d8ad932ed26800884f2580101f43426fa903baa9ff87dbc5120a1f5"
+    },
+    {
+      "path": "simulation/steady_state/run_metadata.json",
+      "size_bytes": 1109,
+      "sha256": "a8adcb26121aff22c3a33bb1bfd81bcb7c204cf9f062901134d301709da015f3"
+    },
+    {
+      "path": "simulation/steady_state/test.cir",
+      "size_bytes": 1259,
+      "sha256": "70ff00f4794ffe7421557b29e28b792b36d80d356bfe2855a97dff0f2b1ca229"
+    },
+    {
+      "path": "simulation/steady_state/waveform.dat",
+      "size_bytes": 61055717,
+      "sha256": "d74edc24103918498cd3676fe5e015d1e6bc34d89e917414bdaebb7a6337f97d"
+    },
+    {
+      "path": "simulation/steady_state/waveform.raw",
+      "size_bytes": 30243316,
+      "sha256": "e581b3f34bb9c764ff75943494f8c658876ac77c63c725d6168a08aaf39a2be0"
+    },
+    {
+      "path": "simulation/validation_checks_source.csv",
+      "size_bytes": 1041,
+      "sha256": "f91b61968bfa1a190de546c2734ce71ae410924e8e903e28e223eb4ac28cc599"
+    }
+  ]
+}

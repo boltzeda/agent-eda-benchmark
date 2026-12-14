@@ -1,0 +1,8 @@
+{
+  "vout_nominal": 4.989518518518518,
+  "vout_static_min": 4.814261826182618,
+  "vout_static_max": 5.165220725776281,
+  "pout_nominal_w": 15,
+  "delta_i_worst_a": 0.5869239267676768,
+  "diode_loss_estimate_w": 1.1875
+}

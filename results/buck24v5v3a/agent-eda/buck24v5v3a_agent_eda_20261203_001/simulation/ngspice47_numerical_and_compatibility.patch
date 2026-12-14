@@ -1,0 +1,197 @@
+--- a/src/spicelib/devices/dio/diodefs.h
++++ b/src/spicelib/devices/dio/diodefs.h
+@@ -152,6 +152,8 @@
+     double DIOtDepSWCap;     /* temperature adjusted transition point in */
+                              /* the curve matching (Fcs * Vjs ) */
+     double DIOtSatCur;         /* temperature adjusted saturation current */
++    double DIOtSatCurLog;      /* log-domain representation if saturation current underflows */
++    double DIOtSatCurLog_dT;   /* derivative of log saturation current */
+     double DIOtSatCur_dT;      /* temperature adjusted saturation current temperature derivative */
+     double DIOtSatSWCur;       /* temperature adjusted side wall saturation current */
+     double DIOtSatSWCur_dT;    /* temperature adjusted side wall saturation current temperature derivative */
+--- a/src/spicelib/devices/dio/diotemp.c
++++ b/src/spicelib/devices/dio/diotemp.c
+@@ -118,6 +118,8 @@
+         arg2 = model->DIOsaturationCurrentExp / model->DIOemissionCoeff * lnTRatio;
+         arg2_dT = model->DIOsaturationCurrentExp / model->DIOemissionCoeff / Temp;
+         here->DIOtSatCur = model->DIOsatCur * here->DIOarea * here->DIOm * exp(arg1 + arg2);
++        here->DIOtSatCurLog = log(model->DIOsatCur * here->DIOarea * here->DIOm) + arg1 + arg2;
++        here->DIOtSatCurLog_dT = arg1_dT + arg2_dT;
+         here->DIOtSatCur_dT = here->DIOtSatCur * (arg1_dT + arg2_dT);
+ 
+         arg1 = ((Temp / model->DIOnomTemp) - 1) * model->DIOactivationEnergy / vts;
+@@ -153,6 +155,8 @@
+         arg2 = model->DIOsaturationCurrentExp / model->DIOemissionCoeff * lnTRatio;
+         arg2_dT = model->DIOsaturationCurrentExp / model->DIOemissionCoeff / Temp;
+         here->DIOtSatCur = model->DIOsatCur * here->DIOarea * here->DIOm * exp(arg0 - arg1 + arg2);
++        here->DIOtSatCurLog = log(model->DIOsatCur * here->DIOarea * here->DIOm) + arg0 - arg1 + arg2;
++        here->DIOtSatCurLog_dT = -arg1_dT + arg2_dT;
+         here->DIOtSatCur_dT = here->DIOtSatCur * (-arg1_dT + arg2_dT);
+ 
+         arg0 = egfet1 / (model->DIOswEmissionCoeff * vtnom);
+@@ -205,6 +209,8 @@
+         here->DIOtVcrit = vte * log(vte/(CONSTroot2*totalSatCur));
+         here->DIOtVcritSW = vts * log(vts/(CONSTroot2*here->DIOtSatSWCur)); 
+     }
++    if (here->DIOtSatCur == 0.0 && isfinite(here->DIOtSatCurLog) && !model->DIOsatSWCurGiven)
++        here->DIOtVcrit = vte * (log(vte / CONSTroot2) - here->DIOtSatCurLog);
+     /* and now to compute the breakdown voltage, again, using
+      * temperature adjusted basic parameters */
+     if (model->DIObreakdownVoltageGiven){
+--- a/src/spicelib/devices/dio/dioload.c
++++ b/src/spicelib/devices/dio/dioload.c
+@@ -378,10 +378,20 @@
+ 
+             if (vd >= -3*vte) {      /* bottom and sidewall current forward with common voltage */
+                                      /* and with common characteristic */
+-                evd = exp(vd/vte);
+-                cdb = csat*(evd-1);
+-                gdb = csat*evd/vte;
+-                cdb_dT = csat_dT * (evd - 1) - csat * vd * evd / (vte * Temp);
++                if (csat == 0.0 && isfinite(here->DIOtSatCurLog) && !model->DIOsatSWCurGiven && !model->DIOrecSatCurGiven) {
++                    /* Algebraically unchanged diode law, evaluated in log space
++                     * to avoid underflow(Is(T)) times overflow(exp(V/NVt)). */
++                    double forward = exp(here->DIOtSatCurLog + vd / vte);
++                    evd = 0.0; /* unused by this no-sidewall/no-recombination path */
++                    cdb = forward;
++                    gdb = forward / vte;
++                    cdb_dT = forward * (here->DIOtSatCurLog_dT - vd / (vte * Temp));
++                } else {
++                    evd = exp(vd/vte);
++                    cdb = csat*(evd-1);
++                    gdb = csat*evd/vte;
++                    cdb_dT = csat_dT * (evd - 1) - csat * vd * evd / (vte * Temp);
++                }
+                 if ((model->DIOsatSWCurGiven)&&(!model->DIOswEmissionCoeffGiven)) {
+                     cdsw = csatsw*(evd-1);
+                     gdsw = csatsw*evd/vte;
+@@ -714,6 +724,16 @@
+             if ( (!(ckt->CKTmode & MODEINITFIX)) || (!(here->DIOoff))  ) {
+                 if (!model->DIOresistSWGiven) {
+                     if ((Check_th == 1) || (Check_dio == 1)) {
++                        /* Diagnostic only: no change to diode or convergence behavior. */
++                        static int eda_limit_count = 0;
++                        if (ckt->CKTtime > 0.00038 && ckt->CKTdelta < 1e-14 && eda_limit_count++ < 60) {
++                            fprintf(stderr, "EDA_DIOLIMIT t=%.17g dt=%.17g device=%s vd=%.17g cd=%.17g gd=%.17g\\n", ckt->CKTtime, ckt->CKTdelta, here->DIOname, vd, cd, gd);
++                            CKTnode *np;
++                            for (np=ckt->CKTnodes; np; np=np->next) {
++                                if (strstr(np->name, "u_dig_logic_latch_clk") || strstr(np->name, "u_dig_logic_n14337711") || strstr(np->name, "x_u_dig_logic_u2.qint") || strstr(np->name, "u_dig_logic_n06622") || strstr(np->name, "pwm_pfet_int") || strcmp(np->name, "ph")==0 || strstr(np->name, "u_pfet_ilimit_vilimit_sig"))
++                                    fprintf(stderr, "EDA_NODE %s %.17g\\n", np->name, ckt->CKTrhsOld[np->number]);
++                            }
++                        }
+                         ckt->CKTnoncon++;
+                         ckt->CKTtroubleElt = (GENinstance *) here;
+                     }
+@@ -724,7 +744,12 @@
+                     }
+                 }
+             }
+-next2:      *(ckt->CKTstate0 + here->DIOvoltage) = vd;
++next2:      if (ckt->CKTtime > 0.00038 && (!isfinite(cd) || !isfinite(gd))) {
++                static int eda_nan_count = 0;
++                if (eda_nan_count++ < 30)
++                    fprintf(stderr, "EDA_DIONAN t=%.17g dt=%.17g device=%s vd=%.17g cd=%.17g gd=%.17g n=%.17g\\n", ckt->CKTtime, ckt->CKTdelta, here->DIOname, vd, cd, gd, model->DIOemissionCoeff);
++            }
++            *(ckt->CKTstate0 + here->DIOvoltage) = vd;
+             *(ckt->CKTstate0 + here->DIOcurrent) = cd;
+             *(ckt->CKTstate0 + here->DIOconduct) = gd;
+             *(ckt->CKTstate0 + here->DIOdeltemp) = delTemp;
+--- a/src/spicelib/devices/dio/dioconv.c
++++ b/src/spicelib/devices/dio/dioconv.c
+@@ -69,6 +69,11 @@
+             tol=ckt->CKTreltol*
+                     MAX(fabs(cdhat),fabs(cd))+ckt->CKTabstol;
+             if (fabs(cdhat-cd) > tol) {
++                /* Diagnostic only: report rejected Newton states; no solver change. */
++                static int eda_diag_count = 0;
++                if (ckt->CKTtime > 0.00038 && ckt->CKTdelta < 1e-14 && eda_diag_count++ < 80) {
++                    fprintf(stderr, "EDA_DIOCONV t=%.17g dt=%.17g device=%s vd=%.17g oldvd=%.17g cd=%.17g cdhat=%.17g tol=%.17g\\n", ckt->CKTtime, ckt->CKTdelta, here->DIOname, vd, *(ckt->CKTstate0 + here->DIOvoltage), cd, cdhat, tol);
++                }
+                 ckt->CKTnoncon++;
+                 ckt->CKTtroubleElt = (GENinstance *) here;
+                 return(OK); /* don't need to check any more device */
+--- a/src/maths/ni/niconv.c
++++ b/src/maths/ni/niconv.c
+@@ -42,6 +42,9 @@
+         new =  ckt->CKTrhs [i] ;
+         old =  ckt->CKTrhsOld [i] ;
+         if (isnan(new)) {
++            static int eda_nan_node_count = 0;
++            if (ckt->CKTtime > 0.00038 && eda_nan_node_count++ < 30)
++                fprintf(stderr, "EDA_NINAN t=%.17g dt=%.17g node=%s old=%.17g new=%.17g\\n", ckt->CKTtime, ckt->CKTdelta, CKTnodName(ckt,i), old, new);
+             if (ft_ngdebug && nancount < 10) {
+                 fprintf(stderr, "Warning: non-convergence, node %s is nan\n", CKTnodName(ckt, i));
+                 nancount++;
+@@ -56,6 +59,10 @@
+             tol =  ckt->CKTreltol * (MAX(fabs(old),fabs(new))) +
+                     ckt->CKTvoltTol;
+             if (fabs(new-old) >tol ) {
++                /* Diagnostic only: expose nonconvergent Newton node, without changing tests. */
++                static int eda_node_count = 0;
++                if (ckt->CKTtime > 0.00038 && ckt->CKTdelta < 1e-14 && eda_node_count++ < 120)
++                    fprintf(stderr, "EDA_NICONV t=%.17g dt=%.17g node=%s new=%.17g old=%.17g tol=%.17g\\n", ckt->CKTtime, ckt->CKTdelta, CKTnodName(ckt,i), new, old, tol);
+ #ifdef STEPDEBUG
+                 printf(" non-convergence at node (type=3) %s (fabs(new-old)>tol --> fabs(%g-%g)>%g)\n",CKTnodName(ckt,i),new,old,tol);
+                 printf("    reltol: %g    voltTol: %g   (tol=reltol*(MAX(fabs(old),fabs(new))) + voltTol)\n",ckt->CKTreltol,ckt->CKTvoltTol);
+@@ -68,6 +75,10 @@
+             tol =  ckt->CKTreltol * (MAX(fabs(old),fabs(new))) +
+                     ckt->CKTabstol;
+             if (fabs(new-old) >tol ) {
++                /* Diagnostic only: expose nonconvergent Newton node, without changing tests. */
++                static int eda_node_count = 0;
++                if (ckt->CKTtime > 0.00038 && ckt->CKTdelta < 1e-14 && eda_node_count++ < 120)
++                    fprintf(stderr, "EDA_NICONV t=%.17g dt=%.17g node=%s new=%.17g old=%.17g tol=%.17g\\n", ckt->CKTtime, ckt->CKTdelta, CKTnodName(ckt,i), new, old, tol);
+ #ifdef STEPDEBUG
+                 printf(" non-convergence at node (type=%d) %s (fabs(new-old)>tol --> fabs(%g-%g)>%g)\n",node->type,CKTnodName(ckt,i),new,old,tol);
+                 printf("    reltol: %g    abstol: %g   (tol=reltol*(MAX(fabs(old),fabs(new))) + abstol)\n",ckt->CKTreltol,ckt->CKTabstol);
+--- a/src/spicelib/analysis/dctran.c
++++ b/src/spicelib/analysis/dctran.c
+@@ -723,6 +723,9 @@
+ 
+         /* If no convergence in Central solver step */
+         if(converged != 0) {
++            static int eda_tran_count = 0;
++            if (ckt->CKTtime > 0.00038 && ckt->CKTdelta < 1e-14 && eda_tran_count++ < 80)
++                fprintf(stderr, "EDA_TRAN_NI t=%.17g dt=%.17g code=%d noncon=%d\\n", ckt->CKTtime, ckt->CKTdelta, converged, ckt->CKTnoncon);
+ 
+ #ifndef SHARED_MODULE
+             ckt->CKTtime = ckt->CKTtime -ckt->CKTdelta;
+@@ -880,6 +883,9 @@
+                 /* not (newdelta > .9 * ckt->CKTdelta): reject the step
+                 - redo the time
+                 - apply the new (reduced) delta */
++                static int eda_lte_count = 0;
++                if (ckt->CKTtime > 0.00038 && ckt->CKTdelta < 1e-14 && eda_lte_count++ < 80)
++                    fprintf(stderr, "EDA_TRAN_LTE t=%.17g dt=%.17g newdelta=%.17g\\n", ckt->CKTtime, ckt->CKTdelta, newdelta);
+ #ifndef SHARED_MODULE
+                 ckt->CKTtime = ckt->CKTtime -ckt->CKTdelta;
+                 ckt->CKTstat->STATrejected ++;
+--- a/src/frontend/inpcompat.c
++++ b/src/frontend/inpcompat.c
+@@ -730,8 +730,24 @@
+         if (ciprefix(".subckt", cut_line)) {
+             new_str = copy(".param temp = 'temper'");
+             nextcard = insert_new_line(card, new_str, 0, card->linenum_orig, card->linesource);
+-            new_str = copy(".param vt = '(temper + 273.15) * 8.6173303e-5'");
+-            nextcard = insert_new_line(nextcard, new_str, 1, card->linenum_orig, card->linesource);
++            /* Respect an explicitly declared local VT instead of injecting a
++             * duplicate temperature-dependent definition into that scope. */
++            int has_local_vt = 0;
++            struct card *local_card;
++            for (local_card = card->nextcard; local_card && !ciprefix(".ends", local_card->line); local_card = local_card->nextcard) {
++                if (ciprefix(".param", local_card->line)) {
++                    char *decl = search_plain_identifier(local_card->line, "vt");
++                    if (decl) {
++                        decl += 2;
++                        while (isspace_c(*decl)) decl++;
++                        if (*decl == '=') { has_local_vt = 1; break; }
++                    }
++                }
++            }
++            if (!has_local_vt) {
++                new_str = copy(".param vt = '(temper + 273.15) * 8.6173303e-5'");
++                nextcard = insert_new_line(nextcard, new_str, 1, card->linenum_orig, card->linesource);
++            }
+             /* params: replace comma separator by space.
+                Do nothing if you are inside of { }. */
+             char* parastr = strstr(cut_line, "params:");

@@ -1,0 +1,60 @@
+{
+  "run_schema_version": 1,
+  "run_id": "buck24v5v3a_agent_eda_20261203_001",
+  "case_id": "buck24v5v3a",
+  "model": null,
+  "reasoning_effort": null,
+  "started_at": null,
+  "finished_at": null,
+  "duration_seconds": null,
+  "token_usage": {
+    "input": null,
+    "output": null,
+    "total": null
+  },
+  "cost": {
+    "amount": null,
+    "currency": "USD",
+    "pricing_version": null
+  },
+  "source": "agent_eda",
+  "revision": "circuit-synth/KiCad artifact revision not recorded",
+  "simulator": "ngspice",
+  "simulator_version": "ngspice-47 (experimental locally patched build; not upstream validation)",
+  "simulator_sha256": "6d2136d91c040c047679209f84882555ba9249a58684624d59b695f6442ea2ff",
+  "simulator_model_sha256": "734997e39194a54d9404b6577a54bb296d022b496b04aa642461664b5fb09a96",
+  "simulator_run_settings": {
+    "temperature_c": 25,
+    "solver_status": "experimental log-domain diode/explicit-local-VT fixes",
+    "schematic_modified": false,
+    "model_modified": false,
+    "primary_run_metadata": "simulation/steady_state/run_metadata.json",
+    "transient_run_metadata": "simulation/load_transient/run_metadata.json"
+  },
+  "artifacts": {
+    "netlist": "artifacts/netlist/actual.xml",
+    "bom": "artifacts/bom.csv",
+    "erc": "reports/erc.json",
+    "simulation": "reports/simulation.json",
+    "calculations": "artifacts/evidence/calculations.json",
+    "candidate_claims": "artifacts/evidence/candidate_claims.json",
+    "selection": "artifacts/evidence/selection.json",
+    "library_mapping": "artifacts/library/library_mapping.json",
+    "deliverables": "reports/deliverables.json",
+    "schematic_project": "artifacts/schematic/schematic.kicad_pro",
+    "schematic_pdf": "artifacts/evidence/schematic.pdf",
+    "datasheet": "artifacts/evidence/ti_tps5430_datasheet.pdf",
+    "evm_guide": "artifacts/evidence/ti_tps5430_evm_guide.pdf",
+    "reference_calculations": "artifacts/evidence/reference_calculations.json",
+    "case_snapshot": "evaluation/case.yaml",
+    "rubric_snapshot": "evaluation/rubric.yaml"
+  },
+  "case_version": "0.2.0",
+  "case_sha256": "ae5c1097ffaffd3a8275e89beb4db4da39cdbdf12d718b4cb4e21cbaddde5633",
+  "rubric_sha256": "601900af0548d1eba4681666a79103a359373f6a2756c2f73bec487612f792b1",
+  "analysis_runtime_seconds": {
+    "startup": 811.7455836159643,
+    "steady_state": 45.61252742004581,
+    "load_transient": 157.54555143392645
+  }
+}

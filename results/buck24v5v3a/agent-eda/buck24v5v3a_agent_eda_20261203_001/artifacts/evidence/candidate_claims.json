@@ -1,0 +1,8 @@
+{
+  "regulator_mpn": "TPS5430DDA",
+  "topology": "asynchronous_buck",
+  "cited_design_example": "SLVS632L section 7.2.2, Figure 7-9",
+  "explicit_page_number_cited": false,
+  "source_artifact": "artifacts/evidence/design.txt",
+  "extraction_note": "Facts extracted from authored design note; page-number flag checks the authored note text only."
+}

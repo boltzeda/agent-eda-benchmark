@@ -1,0 +1,18 @@
+{
+  "source_release": "ngspice47 official release tarball",
+  "source_url": "https://sourceforge.net/projects/ngspice/files/ng-spice-rework/47/ngspice-47.tar.gz/download",
+  "tar_sha256": "894e649651f1838a14095e5a5439e7d3aa63e87ede14d283173fda4fcdef675f",
+  "binary_sha256": "6d2136d91c040c047679209f84882555ba9249a58684624d59b695f6442ea2ff",
+  "patch_sha256": "e0ed40e1a2fd45a8c080a5c40063514a198faa4571dc665494ef4d51eae80fc8",
+  "scope": "Experimental solver changes: log-domain diode underflow path and preserve explicit local VT; diagnostic logging included. Vendor model and schematic unchanged. Not an official ngspice release or native PSpice equivalence certification.",
+  "runtime_resources": "Bundled solver/lib/ngspice/*.cm; solver/ngspice47 wrapper sets process-local SPICE_LIB_DIR and generated spinit. No scratch dependency when launched through wrapper.",
+  "code_models": {
+    "analog.cm": "e930860757f1557ccffe31a9ef02482d35f1633e40cabbb1a5dce9175f5cf577",
+    "table.cm": "f21aa9f73711c27df0e3c504158cc8e019691387812e1d14698f333b5d1eb7e1",
+    "xtradev.cm": "09fa04e5293e517c02334928ac115bb525f1ac70798ab6e3f2f54f3551e1b366",
+    "digital.cm": "e6e7ae1547737c059765aaaa1a1003d49774224701d0dcf4ea6ea9352ff4c8ac",
+    "spice2poly.cm": "b98cba6be9bd74768604ede977fa7b80957316b12bf63ff25076a518242934b5",
+    "xtraevt.cm": "e8a3dd5da5a9e6b36ce116f3c20005667805ad8d38891901d2390efb65368cc3",
+    "tlines.cm": "0b9815ab6a952db2211876fe555b4cf48908c9109b1c44b7514b6d73261c4269"
+  }
+}

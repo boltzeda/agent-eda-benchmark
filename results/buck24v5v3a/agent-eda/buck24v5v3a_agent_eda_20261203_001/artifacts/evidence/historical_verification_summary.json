@@ -1,0 +1,33 @@
+{
+  "schematic_status": "ERC and connectivity checked; behavioral validation incomplete",
+  "physical_components": 12,
+  "pin_net_groups_checked": 9,
+  "erc_errors": 0,
+  "erc_warnings": 0,
+  "simulation_status": "UNVERIFIED: ngspice failed before startup completed; no efficiency, regulation or ripple claim",
+  "simulation_failure": "timestep too small in TI internal latch diode near 0.394ms despite PSpice compatibility and Gear retry",
+  "partial_data": {
+    "rows": 19614,
+    "last_time_s": 0.000393988058,
+    "requested_time_s": 0.015,
+    "valid_steady_state": false
+  },
+  "model_coverage": "exact TI TPS5430 vendor model, plaintext original; generic illustrative diode, nominal linear passives; no thermal/EMI/fault model",
+  "canonical_suite": "not run: no circuit-specific suite identified; focused checks only",
+  "checks": [
+    "native KiCad ERC",
+    "native KiCad XML netlist vs complete intended pin-net sets",
+    "12 physical references and footprint IDs",
+    "vendor model hash",
+    "PDF render inspected"
+  ],
+  "unverified": [
+    "startup/full-load steady-state behavior",
+    "full input envelope",
+    "loop stability",
+    "thermal at 3A",
+    "EMI",
+    "reverse polarity/surge protection",
+    "physical prototype"
+  ]
+}

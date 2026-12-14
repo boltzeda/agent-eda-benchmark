@@ -1,0 +1,9 @@
+{
+  "errors": 0,
+  "warnings": 0,
+  "source": "verification/erc_postsim.json",
+  "source_date": "2026-12-03T08:09:43",
+  "kicad_version": "10.0.4",
+  "violations": [],
+  "normalization": "Counts derived from each sheet violations[].severity; no violations present."
+}

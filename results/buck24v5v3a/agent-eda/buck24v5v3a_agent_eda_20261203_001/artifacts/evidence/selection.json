@@ -1,0 +1,30 @@
+{
+  "regulator": {
+    "mpn": "TPS5430DDA",
+    "package": "DDA0008J",
+    "footprint": "Package_SO:TI_SO-PowerPAD-8_ThermalVias",
+    "symbol": "Regulator_Switching:TPS5430DDA"
+  },
+  "supports_24v_input": true,
+  "supports_5v_3a_reference_design": true,
+  "supporting_reference": {
+    "document": "TI TPS5430 datasheet SLVS632L",
+    "pages": [
+      4,
+      5,
+      8,
+      19
+    ],
+    "recommended_vin_v": [
+      5.5,
+      36
+    ],
+    "reference_circuit_vin_v": [
+      10,
+      35
+    ],
+    "reference_vout_v": 5,
+    "reference_iout_a": 3
+  },
+  "validation_method": "BOM MPN/package + TI recommended operating ratings and section 7.2.2 reference circuit."
+}

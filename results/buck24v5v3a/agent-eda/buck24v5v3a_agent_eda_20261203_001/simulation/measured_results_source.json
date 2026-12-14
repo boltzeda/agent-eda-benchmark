@@ -1,0 +1,110 @@
+{
+  "startup": {
+    "status": "COMPLETE",
+    "target_output_v": 4.989518518518518,
+    "streamed_end_s": 0.014,
+    "streamed_output_at_end_v": 4.979280610021699,
+    "streamed_points": 5079791,
+    "mean_inductor_13_14ms_a": 3.0003766181565776,
+    "mean_output_13_14ms_v": 4.987131367639258,
+    "ripple_13_14ms_vpp": 0.01573036932923344,
+    "mean_load_13_14ms_a": 3.0,
+    "t10_s": 0.0007720958322463424,
+    "t90_s": 0.007140412734940363,
+    "rise_10_90_s": 0.006368316902694021,
+    "peak_output_v": 5.041770224438915,
+    "overshoot_above_final_mean_v": 0.05463885679965674
+  },
+  "steady_state": {
+    "window_s": [
+      0.0015,
+      0.002
+    ],
+    "mean_output_v": 4.987136721584328,
+    "output_ripple_vpp": 0.015739470000000644,
+    "mean_load_a": 3.0,
+    "mean_inductor_a": 3.0003314975300928,
+    "inductor_min_a": 2.80502231,
+    "inductor_max_a": 3.19583421,
+    "switching_frequency_hz": 499999.99999998783,
+    "previous_100us_mean_v": 4.987178372139168,
+    "last_100us_mean_v": 4.987137375171257,
+    "time_end_s": 0.002
+  },
+  "load_transient": {
+    "load_profile_a": [
+      0.75,
+      2.25,
+      0.75
+    ],
+    "edges_s": [
+      0.001,
+      0.0015
+    ],
+    "slew_s": 1e-06,
+    "pre_step_output_v": 4.987212804344171,
+    "high_load_output_v": 4.987537203860764,
+    "returned_output_v": 4.986681193349873,
+    "load_increase_droop_v": 0.08211795434417102,
+    "load_release_overshoot_v": 0.07583152613923527,
+    "recovery_increase_to_10mv_band_s": 0.00020846768000000004,
+    "recovery_release_to_10mv_band_s": 0.00025200896000000003,
+    "recovery_band_note": "Analyst-defined +/-10mV band around pre-edge DC mean including switching ripple; not an unspecified vendor/user settling criterion.",
+    "end_time_s": 0.002
+  },
+  "numerical_tolerance_comparison": {
+    "comparison": "Same 5ns limit; ABSTOL 1nA vs100nA, RELTOL .001; compare400\u2013500us",
+    "mean_output_difference_v": 2.7548019417622527e-05,
+    "ripple_difference_vpp": 8.284000000013947e-05
+  },
+  "coverage": "Unmodified TI TPS5430 model on experimental solver; nominal L/C +50mOhm DCR +40mOhm output ESR; Diodes B340A model coefficients transcribed from official indexed source, not byte-verified file. No PCB parasitics/thermal/EMI/tolerance corners.",
+  "criteria": {
+    "output_voltage": "4.814261826\u20135.165220726V reference/divider tolerance envelope; nominal-point simulation only, not a corner sweep",
+    "ripple": "30mVpp TI application design target benchmark, not user-approved or guaranteed limit",
+    "load_transient": "50mV TI EVM typical excursion benchmark for0.75\u20132.25A step; not guaranteed/user limit",
+    "startup": "Completion plus10\u201390% measurement; compare4.32\u20138ms derived from0.8*(5.4\u201310ms internal slow-start range), indicative not board-level guarantee"
+  },
+  "checks": [
+    {
+      "check": "startup",
+      "status": "PASS indicative timing benchmark",
+      "result": {
+        "status": "COMPLETE",
+        "target_output_v": 4.989518518518518,
+        "streamed_end_s": 0.014,
+        "streamed_output_at_end_v": 4.979280610021699,
+        "streamed_points": 5079791,
+        "mean_inductor_13_14ms_a": 3.0003766181565776,
+        "mean_output_13_14ms_v": 4.987131367639258,
+        "ripple_13_14ms_vpp": 0.01573036932923344,
+        "mean_load_13_14ms_a": 3.0,
+        "t10_s": 0.0007720958322463424,
+        "t90_s": 0.007140412734940363,
+        "rise_10_90_s": 0.006368316902694021,
+        "peak_output_v": 5.041770224438915,
+        "overshoot_above_final_mean_v": 0.05463885679965674
+      }
+    },
+    {
+      "check": "5V output",
+      "status": "PASS nominal simulation within derived tolerance envelope",
+      "value_v": 4.987136721584328
+    },
+    {
+      "check": "3A full load",
+      "status": "PASS nominal constant-current regulation",
+      "load_a": 3.0
+    },
+    {
+      "check": "output ripple",
+      "status": "PASS 30mV design benchmark",
+      "value_vpp": 0.015739470000000644
+    },
+    {
+      "check": "load transient",
+      "status": "FAIL 50mV EVM typical benchmark; user acceptance limit unspecified",
+      "droop_v": 0.08211795434417102,
+      "overshoot_v": 0.07583152613923527
+    }
+  ]
+}

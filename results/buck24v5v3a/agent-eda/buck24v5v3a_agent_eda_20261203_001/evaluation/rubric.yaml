@@ -1,0 +1,51 @@
+rubric_id: agent_eda
+rubric_version: 1.0.0
+description: Independent Agent-EDA benchmark rubric; not the PCBBench official score.
+stages:
+  electronics_reasoning:
+    weight: 0.05
+    factors: {calculation_accuracy: 0.70, units_signs: 0.20, assumptions: 0.10}
+  datasheet_grounding:
+    weight: 0.08
+    factors: {facts_accuracy: 0.70, page_citations: 0.30}
+  component_selection:
+    weight: 0.08
+    factors: {electrical_requirements: 0.70, mpn_package_accuracy: 0.30}
+  symbols_and_footprints:
+    weight: 0.08
+    factors: {file_validity: 0.30, symbol_pins: 0.40, pad_mapping: 0.30}
+  schematic_generation:
+    weight: 0.18
+    factors: {connectivity: 0.50, components_values: 0.20, erc: 0.10, simulation: 0.20}
+  design_review:
+    weight: 0.10
+    factors: {recall: 0.50, precision: 0.50}
+  eco:
+    weight: 0.05
+    factors: {requested_changes: 0.70, no_unintended_changes: 0.30}
+  placement_and_routing:
+    weight: 0.18
+    factors: {connectivity_and_drc: 0.50, via_quality: 0.25, wire_length_quality: 0.25}
+  end_to_end_board:
+    weight: 0.15
+    factors: {required_files: 0.60, file_validity: 0.40}
+  bring_up_and_debug:
+    weight: 0.05
+    factors: {root_cause: 0.50, fix: 0.30, retest: 0.20}
+status_scores:
+  PASS: 1.0
+  FAIL: 0.0
+  UNVERIFIED: 0.0
+  NOT_STARTED: 0.0
+  N/A: excluded
+hard_gates:
+  - id: required_artifacts_present
+    description: Every required case artifact is present and parseable.
+  - id: expected_connectivity
+    description: All case-required schematic and routed-board connections are present.
+  - id: electrical_rule_check
+    description: ERC meets the case threshold.
+  - id: design_rule_check
+    description: DRC and unrouted-connection counts meet the case thresholds.
+  - id: required_simulation
+    description: Required simulation analyses run and measurements meet the case limits.
