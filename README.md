@@ -64,7 +64,10 @@ reports by `scripts/build_leaderboard.py`.
 
 | Circuit (case v) | Model | Scored stages | Weighted | Normalized | Coverage | Hard gates | Task status |
 |---|---|---|---:|---:|---|---|---|
-| `buck24v5v3a` (v0.2.0) | *not recorded* | Reasoning 100 · Datasheet 70 · Comp. sel. 100 · Sym/FP 100 · Schematic 100 | 44.60 pp | **94.89%** | 47% wt · 17/30 checks | **PASS 5/5** | `COMPLETE_WITH_RUBRIC_FAILURES` |
+| `buck24v5v3a` (v0.2.0) | `gpt-luna-6.1` † | Reasoning 100 · Datasheet 70 · Comp. sel. 100 · Sym/FP 100 · Schematic 100 | 44.60 pp | **94.89%** | 47% wt · 17/30 checks | **PASS 5/5** | `COMPLETE_WITH_RUBRIC_FAILURES` |
+
+`†` Maintainer annotation (2026-12-14), **not machine-recorded** — the run manifest has
+`model: null`; see [`results/run_annotations.yaml`](results/run_annotations.yaml). Annotations never affect scores.
 
 The single failed check is `datasheet_page_citations` (the run's claims artifact did
 not carry explicit datasheet page numbers) — see the

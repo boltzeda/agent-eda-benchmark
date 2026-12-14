@@ -12,11 +12,16 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 OUT = RESULTS / "LEADERBOARD.md"
+ANNOTATIONS_PATH = RESULTS / "run_annotations.yaml"
 
 NR = "not recorded"
+ANNOTATION_MARK = "†"  # †
+
 STAGES = [
     "electronics_reasoning", "datasheet_grounding", "component_selection",
     "symbols_and_footprints", "schematic_generation", "design_review", "eco",
@@ -30,7 +35,19 @@ def not_recorded(value):
     return value if value not in (None, "") else NR
 
 
+def load_annotations() -> dict:
+    """Post-hoc maintainer annotations from results/run_annotations.yaml.
+
+    Annotations can only label metadata the run artifacts left unrecorded;
+    they never set or alter scores."""
+    if not ANNOTATIONS_PATH.is_file():
+        return {}
+    data = yaml.safe_load(ANNOTATIONS_PATH.read_text(encoding="utf-8")) or {}
+    return data.get("annotations", {})
+
+
 def load_rows():
+    annotations = load_annotations()
     rows = []
     for rep_path in sorted(RESULTS.glob("*/*/*/evaluation/benchmark_report.json")):
         run_dir = rep_path.parents[1]
@@ -56,7 +73,7 @@ def load_rows():
         else:
             sim_note = ""
 
-        rows.append({
+        row = {
             "circuit": report["case"]["id"],
             "case_version": report["case"]["version"],
             "run_id": run.get("run_id") or report["run"]["run_id"],
@@ -85,7 +102,12 @@ def load_rows():
             "sim_version": not_recorded(run.get("simulator_version")),
             "link": f"[run report]({run_dir.name}/README.md)",
             "dir": str(run_dir.relative_to(RESULTS)),
-        })
+        }
+        annotation = annotations.get(row["run_id"]) or {}
+        if annotation.get("model"):
+            row["model"] = f"{annotation['model']} {ANNOTATION_MARK}"
+            row["annotated_model"] = True
+        rows.append(row)
     return rows
 
 
@@ -143,6 +165,15 @@ def main() -> int:
         lines.append(
             f"| {r['circuit']} | {r['run_id']} | {r['model']} | {r['effort']} | {r['tokens']} "
             f"| {r['cost']} | {r['exec_time']} | {r['simulator']} — {r['sim_version']} |")
+
+    if any(r.get("annotated_model") for r in rows):
+        lines += [
+            "",
+            f"`{ANNOTATION_MARK}` Model identity is a **post-hoc maintainer annotation**, not "
+            "machine-recorded evidence — the run manifest (`run.json`) records `model: null`. "
+            "Annotations live in [`run_annotations.yaml`](run_annotations.yaml), always carry this "
+            "marker, and never affect scores.",
+        ]
 
     lines += [
         "",

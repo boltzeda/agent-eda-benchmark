@@ -15,7 +15,8 @@ are explicitly `N/A`.
 | Hard gates | **PASS 5/5** |
 | Checks | 30 configured → 16 PASS · 1 FAIL · 13 N/A (17 applicable, 56.7% coverage) |
 | Evaluation status | COMPLETED · `COMPLETE_WITH_RUBRIC_FAILURES` · rubric outcome `FAILS_PRESENT` |
-| Model / tokens / cost / wall-clock | **not recorded** in the run manifest (see [metadata](#execution-metadata)) |
+| Model | `gpt-luna-6.1` † (maintainer annotation — see [metadata](#execution-metadata)) |
+| Tokens / cost / wall-clock | **not recorded** in the run manifest (see [metadata](#execution-metadata)) |
 
 > Read the score together with its coverage: this is 44.60 pp out of the 47% of
 > rubric weight that this schematic-only run could address — **not** a full-rubric
@@ -137,7 +138,8 @@ never inferred:
 
 | Field | Value |
 |---|---|
-| Model / reasoning effort | *not recorded* |
+| Model | `gpt-luna-6.1` † — **maintainer annotation (2026-12-14)**, not machine-recorded (`run.json` has `model: null`); basis recorded in [`results/run_annotations.yaml`](../../../run_annotations.yaml) |
+| Reasoning effort | *not recorded* |
 | Started / finished / duration | *not recorded* |
 | Token usage (in/out/total) | *not recorded* |
 | Cost | *not recorded* |

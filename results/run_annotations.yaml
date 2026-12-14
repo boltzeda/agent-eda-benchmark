@@ -1,0 +1,14 @@
+# Post-hoc run annotations — clearly-labeled maintainer attributions.
+#
+# Scores are NEVER set here. This file can only annotate metadata that the run
+# artifacts left unrecorded; scripts/build_leaderboard.py merges entries as
+# visible annotations († marker + footnote) while run.json stays byte-exact.
+annotations:
+  buck24v5v3a_agent_eda_20261203_001:
+    model: "gpt-luna-6.1"
+    annotated_at: "2026-12-14"
+    annotated_by: "maintainer (divya-shiva, run owner)"
+    basis: >-
+      Run-owner attribution. The generation harness did not record model identity
+      (run.json has "model": null); no machine evidence inside the run directory
+      confirms this name.

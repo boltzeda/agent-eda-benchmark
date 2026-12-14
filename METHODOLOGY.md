@@ -26,7 +26,9 @@ from its `benchmark_report.json` output.
    factor means, from the stage subweights, and from the overall weight.
 5. **No fabricated metadata.** Model identity, token usage, cost and wall-clock time
    are reported exactly as recorded in `run.json`; absent values are published as
-   *not recorded*.
+   *not recorded*. Post-hoc metadata annotations are permitted only through
+   [`results/run_annotations.yaml`](results/run_annotations.yaml) — always rendered with a
+   `†` marker and their basis, and **never affecting scores**.
 
 ## Status taxonomy
 

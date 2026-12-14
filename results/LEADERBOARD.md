@@ -11,7 +11,7 @@ Status letters next to stage scores: `[70][F]` = 70, factor status FAIL; `[100][
 
 | Circuit (case v) | Run / model | Reason | Datasheet | Comp. sel. | Sym/FP | Schematic | Review | ECO | P&R | Board | Bring-up | Weighted | Normalized | Coverage (weight · checks) |
 |---|---| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| buck24v5v3a (v0.2.0) | buck24v5v3a_agent_eda_20261203_001<br>model: not recorded | [100][P] | [70][F] | [100][P] | [100][P] | [100][P] | — | — | — | — | — | 44.60 pp | **94.89%** | 47% · 17/30 |
+| buck24v5v3a (v0.2.0) | buck24v5v3a_agent_eda_20261203_001<br>model: gpt-luna-6.1 † | [100][P] | [70][F] | [100][P] | [100][P] | [100][P] | — | — | — | — | — | 44.60 pp | **94.89%** | 47% · 17/30 |
 
 ## B. Hard gates and validation checks
 
@@ -23,7 +23,9 @@ Status letters next to stage scores: `[70][F]` = 70, factor status FAIL; `[100][
 
 | Circuit | Run | Model | Reasoning effort | Tokens (in/out/total) | Cost | Execution time | Simulator |
 |---|---|---|---|---|---|---|---|
-| buck24v5v3a | buck24v5v3a_agent_eda_20261203_001 | not recorded | not recorded | not recorded | not recorded | not recorded (sim analyses: 811.7 + 45.6 + 157.5 s) | ngspice — ngspice-47 (experimental locally patched build; not upstream validation) |
+| buck24v5v3a | buck24v5v3a_agent_eda_20261203_001 | gpt-luna-6.1 † | not recorded | not recorded | not recorded | not recorded (sim analyses: 811.7 + 45.6 + 157.5 s) | ngspice — ngspice-47 (experimental locally patched build; not upstream validation) |
+
+`†` Model identity is a **post-hoc maintainer annotation**, not machine-recorded evidence — the run manifest (`run.json`) records `model: null`. Annotations live in [`run_annotations.yaml`](run_annotations.yaml), always carry this marker, and never affect scores.
 
 ---
 
